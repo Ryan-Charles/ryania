@@ -10,9 +10,8 @@
   const number = new Intl.NumberFormat('fr-FR');
   const region = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['fr'], { type: 'region' }) : null;
   const interactions = [
-    ['scenario-exploration', 'Scénarios parcourus'],
-    ['video-lecture', 'Vidéos lancées'],
-    ['video-fin', 'Vidéos terminées'],
+    ['video-lecture', 'Démos lancées'],
+    ['video-fin', 'Démos terminées'],
     ['contact-ouverture', 'Ouvertures du formulaire'],
     ['contact-email', 'Clics « Envoyer un mail »'],
   ];
@@ -72,7 +71,7 @@
       for (const key of ['visitors', 'visits', 'pageviews']) {
         document.getElementById(key).textContent = number.format(totals[key]);
       }
-      document.getElementById('video-starts').textContent = number.format((counts.get('video-lecture') ?? 0) + (counts.get('scenario-exploration') ?? 0));
+      document.getElementById('video-starts').textContent = number.format(counts.get('video-lecture') ?? 0);
       showRows('countries', countries.map(({ x, y }) => [countryName(x), y]));
       showRows('sources', sources.map(({ x, y }) => [x || 'Accès direct', y]));
       showRows('interactions', interactions.map(([key, label]) => [label, counts.get(key) ?? 0]));
