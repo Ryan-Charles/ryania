@@ -336,7 +336,7 @@ theme.addEventListener("change",()=>{storage.set("theme",theme.value);updateThem
 
 const makePoint = (x,y) => ({x,y});
 const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
-const player = {x:511,y:388,angle:-2.17};
+const player = {x:589,y:417,angle:-1.79};
 const entities=new Map();
 const VISITS=["cafe","parc","promenade","reunion"];
 const markers=by("markers");
@@ -427,13 +427,16 @@ function goToDesk(id){
   e.stayUntil=Date.now()+90000;e.targetKey=null;e.path=[];e.pos={...e.home};e.place=e.agent.pole;e.lane=e.homeLane;
   activeRoom=ROOMS.get(e.agent.pole)||null;
   if(activeRoom)renderer?.world(activeRoom);
-  player.x=e.home.x;player.y=e.home.y+6;player.angle=-Math.PI/2;pitch=-.07;
+  const offsets=[[17,8],[-17,8],[21,0],[-21,0],[0,20],[0,-20],[14,-12],[-14,-12]];
+  const offset=offsets.find(([x,y])=>canStand(e.home.x+x,e.home.y+y))||[0,6];
+  player.x=e.home.x+offset[0];player.y=e.home.y+offset[1];
+  player.angle=Math.atan2(-offset[1],-offset[0]);pitch=-.07;
   by("walk").classList.toggle("indoors",!!activeRoom);
   nearInteraction=null;hoverSpots=[];keys.clear();
   const scroll=by("mapScroll"), map=by("map");
   scroll.scrollTo({left:player.x/W*map.clientWidth-scroll.clientWidth/2,behavior:OS_REDUCED.matches?"instant":"smooth"});
   by("viewport").scrollIntoView({block:"start",behavior:OS_REDUCED.matches?"instant":"smooth"});
-  openDialogue(id);
+  openDialogue(id,firstPerson?street:document.activeElement);
   if(!OS_REDUCED.matches)by("viewportFlash").animate([{opacity:.44},{opacity:0}],{duration:420,easing:"ease-out"});
 }
 
@@ -607,7 +610,7 @@ window.addEventListener("resize",layout);
 const keys=new Set();
 let firstPerson=false, nearInteraction=null, hoverSpots=[], drag=null;
 const districtLabel=by("district"), interact=by("interact"), worldCanvas=by("world3d");
-const PI2=2*Math.PI, FOV=Math.PI*.48, EYE=22, FAR=1250, NEAR=1.6;
+const PI2=2*Math.PI, EYE=22, FAR=1250, NEAR=1.6;
 const ROOMS=new Map(DISTRICTS.filter(d=>d.office||d.id==="cafe").map(d=>{
   const cafe=d.id==="cafe", x=d.x+15,y=d.y+15,w=d.w-30,h=121;
   return [d.id,{d,cafe,x,y,w,h,front:y+h,door:x+w/2,obstacles:[]}];
@@ -1113,6 +1116,34 @@ function signArt(sign){
   }
   return c;
 }
+function personMesh(entity,shift){
+  const m=terrainMesh(),a=entity.agent,seed=entity.seed,coat=glyph(a);
+  const skin=skins[seed%skins.length],hair=hairs[(seed>>>3)%hairs.length],pants="#313649";
+  m.oval(1.2,-.8,.035,6.1,3.8,"55535c");
+  for(const s of [-1,1]){
+    const legY=s*shift;
+    m.box(s*2.35-1.6,legY-1,.16,3.2,4.35,1.9,"d5c9c3");
+    m.box(s*2.35-1.28,legY-1.4,1.9,2.56,2.75,6.15,pants);
+    m.tube(s*5.45,-legY*.48,9.7,1.15,1.1,1.3,1.2,1.85,skin,8);
+    m.tube(s*5.1,-legY*.26,11.35,1.6,1.5,1.75,1.6,5.55,coat,8);
+  }
+  m.tube(0,0,7.85,3.75,2.3,4.2,2.7,10.15,coat,10);
+  m.tube(0,0,17.92,1.56,1.45,1.37,1.35,1.85,skin,9);
+  m.tube(0,0,19.5,2.8,2.24,4.35,3.1,2.15,skin,10);
+  m.tube(0,0,21.64,4.35,3.1,4.3,3.15,3.2,skin,10);
+  m.tube(0,0,24.78,4.35,3.18,3.15,2.75,2.56,hair,10);
+  const part=seed%2===0?-1:1;
+  m.box(part*2.15-1.35,2.22,23.55,2.7,.77,1.8,hair);
+  for(const s of [-1,1]){
+    m.tube(s*4.29,-.04,21.35,.55,.72,.48,.65,1.95,skin,7);
+    m.box(s*1.35-.27,2.84,22.58,.54,.24,.63,"292439");
+  }
+  m.box(-.33,2.98,21.32,.66,.28,.62,skin);
+  m.box(-.53,2.76,20.84,1.06,.22,.21,"8e5e59");
+  m.box(-.17,2.58,10.5,.34,.15,6.4,"e1d3bf");
+  m.box(1.42,2.37,14.95,1.2,.35,.85,STATUS[entity.status][1],.43);
+  return m;
+}
 function createRenderer(canvas){
   const gl=canvas.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:false});
   if(!gl)return null;
@@ -1147,11 +1178,11 @@ function createRenderer(canvas){
     for(const s of shaders)gl.deleteShader(s);
     if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
     const attrib=Object.fromEntries(attributes.map(name=>[name,gl.getAttribLocation(p,name)]));
-    const uniform=Object.fromEntries(["uEye","uTurn","uPitch","uLens","uFog","uAmbient","uDistance","uImage","uGlow"].map(name=>[name,gl.getUniformLocation(p,name)]));
+    const uniform=Object.fromEntries(["uEye","uTurn","uPitch","uLens","uFog","uAmbient","uDistance","uImage","uGlow","uModel","uRotate"].map(name=>[name,gl.getUniformLocation(p,name)]));
     return {p,attrib,uniform};
   }
   const geo=program(
-    projectSource+"\nattribute vec3 aPos,aColor; attribute float aGlow; varying vec4 vColor; void main(){vColor=vec4(aColor,aGlow);gl_Position=project(aPos);}",
+    projectSource+"\nuniform vec3 uModel; uniform vec2 uRotate; attribute vec3 aPos,aColor; attribute float aGlow; varying vec4 vColor; void main(){vColor=vec4(aColor,aGlow);vec2 p=vec2(dot(aPos.xy,vec2(uRotate.x,-uRotate.y)),dot(aPos.xy,vec2(uRotate.y,uRotate.x)));gl_Position=project(vec3(p,aPos.z)+uModel);}",
     "precision mediump float;\n"+fogSource+"\nvarying vec4 vColor; void main(){gl_FragColor=vec4(fog(lit(vColor.rgb,vColor.a)),1.0);}",
     ["aPos","aColor","aGlow"]);
   const image=program(
@@ -1181,18 +1212,17 @@ function createRenderer(canvas){
     }
     return scenes.get(room);
   }
-  function sprite(e){
+  function actor(e){
     const id=e.agent.id;
     let art=people.get(id);
-    if(art?.status===e.status&&art?.name===e.agent.nom&&art?.outil===e.agent.outil)return art.frames;
-    if(art)for(const t of art.frames)gl.deleteTexture(t);
-    const c=document.createElement("canvas");c.width=72;c.height=124;
-    const g=c.getContext("2d");
-    const frames=[0,Math.PI/2,Math.PI*1.5].map(step=>{
-      g.clearRect(0,0,c.width,c.height);drawPerson(g,36,111,3.2,e.agent,e.status,step);
-      return texture(c);
+    if(art?.status===e.status&&art?.outil===e.agent.outil)return art.frames;
+    if(art)for(const f of art.frames)gl.deleteBuffer(f.meshBuffer);
+    const frames=[0,1.85,-1.85].map(shift=>{
+      const mesh=personMesh(e,shift),meshBuffer=gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER,meshBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh.data),gl.STATIC_DRAW);
+      return {meshBuffer,count:mesh.data.length/7};
     });
-    people.set(id,{status:e.status,name:e.agent.nom,outil:e.agent.outil,frames});
+    people.set(id,{status:e.status,outil:e.agent.outil,frames});
     return frames;
   }
   function use(shader,camera,room){
@@ -1221,21 +1251,26 @@ function createRenderer(canvas){
     const scene=world(room);
     gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     use(geo,camera,room);
-    gl.bindBuffer(gl.ARRAY_BUFFER,scene.meshBuffer);setup(geo,[["aPos",3,0],["aColor",3,12],["aGlow",1,24]],28);
+    const meshAttrib=[["aPos",3,0],["aColor",3,12],["aGlow",1,24]];
+    gl.uniform3f(geo.uniform.uModel,0,0,0);gl.uniform2f(geo.uniform.uRotate,1,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,scene.meshBuffer);setup(geo,meshAttrib,28);
     gl.drawArrays(gl.TRIANGLES,0,scene.count);
+    for(const {entity:e} of visible){
+      const frames=actor(e),moving=e.walking&&!OS_REDUCED.matches&&e.path[0];
+      const index=moving?1+Math.floor(now/150+e.seed)%2:0;
+      const p=moving||player, angle=Math.atan2(p.y-e.pos.y,p.x-e.pos.x)-Math.PI/2;
+      const base=room ? .055 : districtAt(e.pos.x,e.pos.y) ? 1.4 : .17;
+      gl.uniform3f(geo.uniform.uModel,e.pos.x,e.pos.y,base);
+      gl.uniform2f(geo.uniform.uRotate,Math.cos(angle),Math.sin(angle));
+      gl.bindBuffer(gl.ARRAY_BUFFER,frames[index].meshBuffer);setup(geo,meshAttrib,28);
+      gl.drawArrays(gl.TRIANGLES,0,frames[index].count);
+    }
     for(const a of Object.values(geo.attrib))gl.disableVertexAttribArray(a);
     use(image,camera,room);
     gl.activeTexture(gl.TEXTURE0);gl.uniform1i(image.uniform.uImage,0);
     gl.bindBuffer(gl.ARRAY_BUFFER,buffer);setup(image,[["aPos",3,0],["aUV",2,12]],20);
     gl.uniform1f(image.uniform.uGlow,.65);
     for(const s of scene.signs)quad(s.texture,s.x,s.y,s.z-s.h/2,s.w,s.h,s.look==="south"?1:-1,0);
-    gl.uniform1f(image.uniform.uGlow,.34);
-    for(const {entity:e} of visible){
-      const frames=sprite(e);
-      const frame=e.walking&&!OS_REDUCED.matches?1+Math.floor(now/150+e.seed)%2:0;
-      const bottom=room?-2.8:.35-2.8;
-      quad(frames[frame],e.pos.x,e.pos.y,bottom,19.8,34.1,-camera.sin,camera.cos);
-    }
     for(const a of Object.values(image.attrib))gl.disableVertexAttribArray(a);
   }
   return {draw,world};
@@ -1300,6 +1335,7 @@ function closestDoor(camera){
   }
   return null;
 }
+const districtAt=(x,y)=>DISTRICTS.find(d=>hasArea(d,x,y));
 function districtName(){
   if(activeRoom)return activeRoom.cafe?"Café-restaurant · Intérieur":activeRoom.d.label+" · Bureaux";
   let best=null, nearest=Infinity;
@@ -1313,7 +1349,7 @@ function streetFrame(now){
   const g=streetCtx,w=street.width,h=street.height;
   if(!w||!h||!renderer)return;
   const camera={cos:Math.cos(player.angle),sin:Math.sin(player.angle),cp:Math.cos(pitch),sp:Math.sin(pitch),
-    factor:1/Math.tan(FOV/2),aspect:w/h};
+    factor:clamp(1.92*h/w,.66,1.58),aspect:w/h};
   const focal=w*camera.factor/2;
   const project=(x,y,z)=>{
     const dx=x-player.x,dy=y-player.y,up=z-EYE,along=dx*camera.cos+dy*camera.sin;
@@ -1337,11 +1373,11 @@ function streetFrame(now){
   for(const {x,depth,entity:e} of corpus){
     if(depth>175||x<0||x>w||obscured(player,e.pos,blocked))continue;
     const base=project(e.pos.x,e.pos.y,activeRoom?0:1.4);
-    const head=project(e.pos.x,e.pos.y,31.9);
+    const head=project(e.pos.x,e.pos.y,activeRoom?27.7:29);
     if(!head||!base)continue;
     const dist=distance(player,e.pos), gap=Math.abs(x-w/2), center=gap/w;
     if(dist<46&&center<.21&&dist+center*69<score){score=dist+center*69;closest=e;}
-    if(dist<64)hoverSpots.push({x,y:base.y,width:clamp(focal/depth*9,8,90),height:base.y-head.y,id:e.agent.id});
+    if(dist<64)hoverSpots.push({x,y:base.y,width:clamp(focal/depth*6.4,8,90),height:base.y-head.y,id:e.agent.id});
     if(depth>100&&center>.18)continue;
     if(head.y<11||head.y>h-21)continue;
     const size=clamp(w/87,9,13);
