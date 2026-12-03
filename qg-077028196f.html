@@ -826,7 +826,8 @@ function addFacade(m,room,seed){
   }
   doorFront(m,room,19);
   const signWidth=cafe?62:Math.max(28,d.label.length*3.7+12);
-  m.signs.push({x:door,y:front+1.15,z:cafe?32.8:28,w:signWidth,h:cafe?8.5:6.7,text:d.label,look:"south",style:cafe?"cafe":"office",accent:d.color});
+  if(!cafe)m.box(door-signWidth/2-.2,front+1.86,25.4,signWidth+.4,1.3,7.2,base);
+  m.signs.push({x:door,y:front+(cafe?1.15:3.18),z:cafe?32.8:29,w:signWidth,h:cafe?8.5:6.7,text:d.label,look:"south",style:cafe?"cafe":"office",accent:d.color});
   m.box(door-11,front+.6,1.42,22,3,1.1,"9b928d");
   m.box(door-1,front+3.8,1.48,2,3.3,.12,d.color,.32);
   for(const dx of [-15,15]){
