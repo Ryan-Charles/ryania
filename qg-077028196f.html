@@ -1,1920 +1,550 @@
-<!doctype html>
-<html lang="fr" data-theme="night">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0a0b17">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>QG de Ryan</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#a593e0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700;1,800&family=Space+Mono:wght@700&family=Nunito:wght@500;700;800&display=swap">
 <style>
-*{box-sizing:border-box}
-:root{color-scheme:dark;--page:#080914;--panel:#111322;--raised:#191c30;--edge:#292d47;--ink:#f2f1ff;--muted:#a6acc7;--pink:#fb86ec;--cyan:#83e9fb;--purple:#a896ff;--focus:#7ce6fc;--shadow:#05071399;--ok:#70f0b3;--red:#ff7f9b;--gray:#929ab4;--title:"Space Grotesk",sans-serif;--body:"DM Sans",system-ui,sans-serif}
-[data-theme=day]{color-scheme:light;--page:#e8eaf8;--panel:#f8f8ff;--raised:#edeeff;--edge:#c9cde6;--ink:#171b39;--muted:#555c7c;--pink:#9f187e;--cyan:#006b84;--purple:#5534b9;--focus:#134fc1;--shadow:#453a802d;--ok:#08764a;--red:#ae2552;--gray:#585f80}
-[hidden]{display:none!important}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% -5%,color-mix(in srgb,var(--purple) 15%,transparent),transparent 40%),var(--page);font:500 14px/1.45 var(--body);color:var(--ink)}
-button,select{font:inherit;color:inherit}
-button,select,a{-webkit-tap-highlight-color:transparent}
-button{cursor:pointer}
-a{color:inherit}
-button:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-.wrap{max-width:1452px;padding:clamp(14px,3vw,40px);margin:auto}
-.top,.brand,.header-actions,.viewport-bar,.district,.viewport-foot,.legend{display:flex;align-items:center}
-.top{justify-content:space-between;gap:12px;margin:2px 0 25px;flex-wrap:wrap}
-.brand{gap:14px}
-.emblem{width:50px;height:50px;display:grid;grid-template-columns:repeat(3,5px);gap:4px;place-content:center;align-items:end;border:1px solid color-mix(in srgb,var(--pink) 42%,var(--panel));border-radius:17px;background:var(--panel);box-shadow:0 0 26px color-mix(in srgb,var(--pink) 19%,transparent)}
-.emblem i{height:13px;border-radius:4px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
-.emblem i:nth-child(2){height:23px;background:var(--pink);box-shadow:0 0 8px var(--pink)}
-.emblem i:nth-child(3){height:17px;background:var(--purple);box-shadow:0 0 8px var(--purple)}
-h1,h2,h3,p{margin:0}
-h1{font:700 clamp(27px,4vw,40px)/1 var(--title);letter-spacing:-.06em}
-h1 span{color:var(--pink);margin-left:2px}
-.brand p{font-size:13px;color:var(--muted);margin-top:5px}
-.header-actions{gap:8px;flex-wrap:wrap}
-.live{margin-right:8px;font-size:12px;color:var(--muted)}
-.live::before,.district i,.legend i{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gray);margin-right:7px;vertical-align:1px}
-.live.on::before{background:var(--ok);box-shadow:0 0 9px var(--ok)}
-.live.err::before{background:var(--red)}
-select,.icon{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:8px;min-height:36px}
-.icon{padding:0 10px;font-size:19px}
-.theme-label{font-size:12px;color:var(--muted)}
-.viewport{position:relative;overflow:hidden;border:1px solid var(--edge);border-radius:26px;background:var(--panel);box-shadow:0 20px 70px var(--shadow)}
-.viewport-bar,.viewport-foot{padding:11px 16px;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.view-switch{display:flex;gap:3px;padding:3px;border:1px solid var(--edge);border-radius:14px;background:var(--page)}
-.view-switch button{border:0;border-radius:10px;padding:7px 12px;color:var(--muted);background:none;white-space:nowrap}
-.view-switch button[aria-pressed=true]{color:var(--ink);background:var(--raised);box-shadow:0 0 0 1px var(--edge)}
-.district,.viewport-foot{color:var(--muted);font-size:12px}
-.district i{background:var(--cyan);box-shadow:0 0 9px var(--cyan)}
-.legend{gap:12px;flex-wrap:wrap}
-.legend i{margin-right:5px}
-.legend .working{background:var(--ok)}.legend .idle{background:var(--cyan)}.legend .paused{background:var(--gray)}.legend .error{background:var(--red)}
-.map-scroll{overflow:auto;scrollbar-color:var(--edge) var(--page)}
-.map{position:relative;min-width:880px;aspect-ratio:1200/570;isolation:isolate}
-.map canvas,.walk canvas{display:block;width:100%;height:100%}
-#landmarks,#markers{position:absolute;inset:0;pointer-events:none}
-.landmark{position:absolute;transform:translateY(-50%);border-radius:9px;padding:4px 8px;background:#0d1023e8;border:1px solid color-mix(in srgb,var(--glow) 62%,#242740);color:#fff;font:700 clamp(10px,1vw,13px)/1.2 var(--title);box-shadow:0 0 14px color-mix(in srgb,var(--glow) 42%,transparent);white-space:nowrap}
-.landmark i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;background:var(--glow);box-shadow:0 0 8px var(--glow);vertical-align:1px}
-.marker{position:absolute;top:0;left:0;pointer-events:auto;display:grid;place-items:center;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid transparent;border-radius:50%;background:none;padding:0;overflow:visible}
-.marker:hover,.marker:focus-visible,.marker[aria-expanded=true]{background:#14162bd9;border-color:var(--glow);z-index:200!important}
-.marker canvas{width:31px;height:35px;margin-top:-9px;filter:drop-shadow(0 1px 2px #050619)}
-.marker::after{content:"";position:absolute;bottom:2px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--glow);box-shadow:0 0 7px var(--glow);border:1px solid #140f2b}
-.marker::before{content:attr(data-name);display:none;position:absolute;bottom:100%;margin-bottom:3px;padding:3px 8px;border-radius:8px;background:#0f1126;color:#fff;white-space:nowrap;font-size:11px}
-.marker:is(:hover,:focus-visible,[aria-expanded=true])::before{display:block}
-.marker.player{border-color:var(--glow);background:#22162c85}
-.walk{position:relative;height:clamp(320px,calc(100dvh - 245px),570px)}
-.walk canvas{position:absolute;inset:0;object-fit:fill;touch-action:none;cursor:grab}
-.walk canvas:active{cursor:grabbing}
-.reticle{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;border:1px solid #fff9;box-shadow:0 0 4px #071125;transform:translate(-50%,-50%);pointer-events:none}
-.walk-controls{position:absolute;bottom:14px;left:14px;right:14px;display:flex;align-items:end;justify-content:space-between;pointer-events:none}
-.walk-controls button{pointer-events:auto;user-select:none;touch-action:none;display:grid;place-items:center;padding:0;width:38px;height:38px;color:#fff;border-radius:11px;border:1px solid #8794be7d;background:#13172ebc;font-size:17px}
-.walk-controls button:active{background:#565390}
-.pad,.turn{display:grid;gap:4px;grid-template-columns:repeat(3,1fr)}
-.pad button:first-child{grid-column:2}.pad button:nth-child(2){grid-column:1}.turn{grid-template-columns:repeat(2,1fr)}
-.interact{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);border-radius:14px;border:1px solid #91eaff90;background:#141a36ec;color:#fff;padding:7px 12px;max-width:45%;box-shadow:0 0 20px #37cdfb44}
-kbd{font:700 11px var(--title);padding:2px 4px;border:1px solid #8a9bc0;border-radius:4px;margin-left:4px}
-.dialogue{position:absolute;z-index:250;top:clamp(107px,31vh,245px);left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 24px));padding:14px;border:1px solid color-mix(in srgb,var(--purple) 52%,var(--edge));background:var(--panel);border-radius:20px;box-shadow:0 8px 40px var(--shadow)}
-.dialogue::after{content:"";position:absolute;top:100%;left:28px;width:12px;height:10px;background:var(--panel);clip-path:polygon(0 0,100% 0,0 100%)}
-.dialogue p{margin:8px 0 12px;font-size:13px}
-.bubble-head{display:flex;align-items:center;gap:8px}
-.bubble-head strong{font:700 16px var(--title)}
-.bubble-head .icon{margin-left:auto}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.action{display:inline-flex;align-items:center;text-decoration:none;background:var(--raised);border:1px solid var(--edge);border-radius:11px;padding:7px 10px;font-weight:700;font-size:13px}
-.action.primary{color:var(--cyan);border-color:color-mix(in srgb,var(--cyan) 55%,var(--edge))}
-.stats{margin:18px 0 28px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stats div{border:1px solid var(--edge);border-radius:17px;padding:12px 14px;background:var(--panel)}
-.stats span,.role,.note{color:var(--muted);font-size:12px}
-.stats strong{display:block;font:700 27px var(--title);letter-spacing:-.05em;margin-top:3px}
-h2{font:700 24px var(--title);letter-spacing:-.035em;margin-bottom:12px}
-.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:12px;align-items:start}
-.pole{padding:12px;background:var(--panel);border:1px solid var(--edge);border-radius:19px}
-.pole h3{display:flex;align-items:center;gap:6px;font:700 15px var(--title);margin:0 0 8px;padding:2px}
-.pole h3 small{margin-left:auto;color:var(--muted);font:500 11px var(--body)}
-.pole ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
-.pole .empty{color:var(--muted);padding:8px;font-size:12px}
-.row{width:100%;text-align:left;border:1px solid transparent;display:flex;align-items:center;gap:7px;padding:5px;background:none;border-radius:10px}
-.row:hover{border-color:var(--edge);background:var(--raised)}
-.row canvas,.bubble-head canvas{flex:none;width:29px;height:34px}
-.row .who{min-width:0;flex:1}
-.row .who b{font-size:13px}
-.row .who div{color:var(--muted);font-size:11px;overflow-wrap:anywhere}
-.chip,.pill{display:inline-block;font-size:10px;line-height:1.4;padding:2px 5px;border-radius:7px;background:var(--raised);color:var(--muted)}
-.chip{color:var(--ink);border:1px solid color-mix(in srgb,var(--badge) 60%,var(--edge))}
-.s-working{color:var(--ok)}.s-idle{color:var(--cyan)}.s-error,.s-missing{color:var(--red)}
-.sheet{position:fixed;z-index:300;inset:12px 12px 12px auto;width:min(410px,calc(100% - 24px));background:var(--panel);border:1px solid var(--edge);box-shadow:0 0 45px var(--shadow);border-radius:22px;padding:17px;overflow:auto;display:flex;flex-direction:column;gap:12px}
-.head{display:flex;align-items:center;gap:10px}
-.head canvas{width:52px;height:60px;background:var(--raised);border-radius:12px;flex:none}
-.head h3{font:700 24px var(--title);letter-spacing:-.035em;overflow-wrap:anywhere}
-.head .icon{margin-left:auto;align-self:start}
-.tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
-.box{padding:12px;border:1px solid var(--edge);border-radius:14px;background:var(--raised)}
-.box h4{margin:0 0 7px;font:700 14px var(--title)}
-dl.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:0;font-size:13px}
-.kv dt{color:var(--muted)}.kv dd{margin:0;overflow-wrap:anywhere}
-.runs{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
-.runs i{width:10px;height:10px;border-radius:4px;display:inline-block}
-.phrase{display:block;margin-top:4px}
-.touch-help{display:none}
-@media (pointer:coarse){.touch-help{display:inline}.desktop-help{display:none}}
-@media(max-width:620px){.top{margin-bottom:14px}.live{margin-right:2px}.viewport-bar,.viewport-foot{padding:8px 10px}.stats{grid-template-columns:1fr 1fr}.sheet{inset:auto 0 0;width:100%;max-height:85dvh;border-radius:20px 20px 0 0}.map-scroll{scroll-snap-type:x proximity}.marker{width:36px;height:36px;margin:-18px 0 0 -18px}}
-
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#viewportFlash{position:absolute;inset:47px 0 42px;opacity:0;background:radial-gradient(ellipse,#ad8aff,#5929e0aa,transparent);pointer-events:none;z-index:190}
-.finder{position:relative;margin-left:auto;max-width:100%;width:240px;z-index:280}
-.finder input,.task-form input,.task-form select,.task-form textarea{font:inherit;color:var(--ink);background:var(--raised);border:1px solid var(--edge);border-radius:10px;padding:7px 9px;width:100%;min-width:0}
-.finder input:focus,.task-form :is(input,textarea,select):focus{outline:2px solid var(--focus);outline-offset:1px}
-.found{position:absolute;top:calc(100% + 6px);right:0;width:min(330px,90vw);display:grid;padding:6px;border:1px solid var(--edge);border-radius:14px;background:var(--panel);box-shadow:0 12px 30px var(--shadow)}
-.found button{display:flex;align-items:center;gap:8px;text-align:left;background:none;border:0;border-radius:8px;padding:6px}
-.found button:is(:hover,:focus-visible){background:var(--raised)}
-.found button span{flex:1}
-.found button small{display:block;color:var(--muted)}
-.found .empty{color:var(--muted);padding:8px}
-.task-form{display:grid;gap:8px}
-.task-form label{display:grid;gap:3px;font-size:12px;color:var(--muted)}
-.task-form .action{justify-self:start}
-.task-form textarea{resize:vertical;min-height:77px}
-.form-pair{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.task-result{max-height:270px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
-.task-result:empty{display:none}
-.task-result p{margin:5px 0}
-.task-result details{white-space:normal}
-.ig-list{max-height:140px;overflow:auto;margin-top:3px;color:var(--muted)}
-fieldset{padding:0;border:0;margin:0;min-width:0}
-details summary{cursor:pointer;color:var(--cyan);font-size:12px}
-details[open]>*+*{margin-top:5px}
-@media(max-width:620px){.finder{width:min(185px,100%);margin-left:0}.district{display:none}.found{left:0;right:auto}}
-
-.swatch{width:7px;height:7px;border-radius:50%;background:var(--swatch);box-shadow:0 0 7px var(--swatch);display:inline-block}
-.found canvas{width:28px;height:34px;flex:none}
-.action:disabled,.icon:disabled{opacity:.55;cursor:wait}
-
-
-.walk{height:clamp(345px,calc(100dvh - 232px),690px);isolation:isolate;background:radial-gradient(ellipse at 68% 89%,#b37a82,transparent 58%),linear-gradient(#252a4c,#62506e 55%,#a67680)}
-[data-theme=day] .walk{background:radial-gradient(ellipse at 74% 77%,#ffdbb0,transparent 62%),linear-gradient(#657fbc,#a9b5d5 62%,#ddbdad)}
-.walk::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 76% 18%,#f7dab7 0 11px,#f6d6be30 12px,transparent 35px),radial-gradient(circle at 14% 12%,#fce5cdba 0 1px,transparent 1.6px),radial-gradient(circle at 37% 27%,#fce4e1b5 0 1px,transparent 1.7px),radial-gradient(circle at 57% 13%,#fce4e1aa 0 1px,transparent 1.6px),radial-gradient(circle at 85% 22%,#fce5cdba 0 1px,transparent 1.6px),radial-gradient(circle at 36% 7%,#fce4e1b5 0 1px,transparent 1.7px),radial-gradient(circle at 25% 19%,#fce4e1aa 0 1px,transparent 1.6px),radial-gradient(circle at 65% 8%,#fce5cdba 0 1px,transparent 1.6px),radial-gradient(circle at 6% 23%,#fce4e1b5 0 1px,transparent 1.7px),radial-gradient(circle at 92% 9%,#fce4e1aa 0 1px,transparent 1.6px)}
-[data-theme=day] .walk::before{background:radial-gradient(circle at 76% 18%,#fff2d6 0 20px,#fff0cf50 21px,transparent 64px)}
-.walk.indoors{background:#433b46}
-.walk.indoors::before{display:none}
-#world3d{pointer-events:none}
-.walk::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 100px #10142c43;pointer-events:none;z-index:1}
-.reticle,.walk-controls,.interact{z-index:2}
-.reticle{width:7px;height:7px;background:#fff2d373;border:1px solid #fff9}
-.interact{bottom:26px;border-radius:10px;border-color:#ffc89591;background:#242735f5;color:#fff4e7;font-weight:650;box-shadow:0 6px 24px #14141e60}
-.walk-controls button{border-color:#d6d7ef59;background:#202637c9}
-#viewportFlash{background:#161823}
-@media (max-width:620px){
-  .walk{height:clamp(342px,calc(100dvh - 250px),540px)}
-  .walk-controls{left:10px;right:10px;bottom:10px}
-  .walk-controls button{width:33px;height:33px}
-  .interact{bottom:83px;max-width:86%;white-space:nowrap}
+/* Habbo : île isométrique flottante dans un ciel violet, salles à murets colorés, étiquettes pastille couleur zone. */
+:root{
+  --sky1:#9f8fe0; --sky2:#c7b7f0; --sky3:#ddd0f7;
+  --ink:#2b2240; --card:#fffaf2; --muted:#6c6384; --line:#2b2240;
+  --gold:#e8b84a; --purple:#a98bf5;
+  --ok:#2f9e5b; --info:#3b6fd6; --warn:#c98a1c; --bad:#d64545; --off:#8a8fa0;
+  --title:"Playfair Display", Georgia, serif;
+  --mono:"Space Mono", "Courier New", monospace;
+  --body:"Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:light;
 }
-
+*{box-sizing:border-box}
+html{background:var(--sky1)}
+body{margin:0;font-family:var(--body);font-size:15px;line-height:1.5;color:var(--ink);
+  background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 520px,var(--sky3) 900px,#e9e1fa 100%);
+  min-height:100vh;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+[hidden]{display:none!important}
+.hero{position:relative;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+.titlecard{width:max-content;max-width:calc(100% - 32px);margin:0 auto;background:#17131f;border-radius:18px;padding:14px 34px 12px;text-align:center;box-shadow:0 10px 0 rgba(43,34,64,.25);position:relative;z-index:2}
+.titlecard h1{margin:0;font-family:var(--title);font-style:italic;font-weight:800;font-size:clamp(34px,6vw,60px);line-height:1;color:#fff;letter-spacing:.5px}
+.titlecard h1 em{color:var(--purple);font-style:italic}
+.titlecard p{margin:8px 0 0;font-family:var(--mono);color:var(--gold);letter-spacing:4px;font-size:clamp(12px,2vw,17px)}
+.sceneWrap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;margin-top:-14px;scrollbar-width:none}
+.sceneWrap::-webkit-scrollbar{display:none}
+.scene{position:relative;margin:0 auto}
+.scene canvas{display:block;width:100%;height:auto}
+.plate{position:absolute;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--body);font-weight:800;font-size:inherit;line-height:1;color:#fff;padding:.36em .7em .36em .45em;border-radius:999px;
+  border:1.5px solid rgba(43,34,64,.55);box-shadow:0 2px 0 rgba(43,34,64,.35);text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.plate i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.92);display:inline-block;flex:none}
+.plate small{font-weight:700;opacity:.85;font-size:9.5px}
+.tip{position:absolute;transform:translate(-50%,-100%);pointer-events:none;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px;white-space:nowrap;z-index:3}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:6px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;background:var(--card);border:2px solid var(--line);padding:5px 12px;border-radius:999px;box-shadow:0 3px 0 var(--line)}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--off);display:inline-block}
+.live.on i{background:var(--ok)} .live.err i{background:var(--bad)}
+.btn{font:inherit;font-weight:800;font-size:13px;border:2px solid var(--line);background:var(--gold);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.btn:focus-visible,.row:focus-visible,.close:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 4px 0 var(--line);min-width:0}
+.stat b{display:block;font-family:var(--mono);font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:700}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;font-weight:700;color:var(--ink)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block;border:1.5px solid var(--line)}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.pole{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px 10px;box-shadow:0 4px 0 var(--line);min-width:0}
+.pole h2{margin:0;display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800}
+.pole h2 .plate{position:static;transform:none;font-size:12px}
+.pole h2 small{font-size:12px;color:var(--muted);font-weight:700}
+.pole ul{list-style:none;margin:8px 0 0;padding:0}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px;border-radius:10px;cursor:pointer;border:0;background:none;width:100%;text-align:left;font:inherit;color:inherit}
+.row:hover{background:#f1eafc}
+.row canvas{width:30px;height:34px}
+.who{min-width:0}.who b{font-weight:800}
+.who div{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap;border:1.5px solid currentColor;background:#fff}
+.s-working{color:var(--ok)} .s-idle{color:var(--info)} .s-paused{color:var(--off)} .s-error,.s-missing{color:var(--bad)} .s-demand{color:var(--warn)} .s-unknown{color:var(--off)}
+.chip{font-size:10.5px;font-weight:800;color:#fff;padding:1px 7px;border-radius:5px;letter-spacing:.3px;vertical-align:1px}
+.empty{font-size:13px;color:var(--muted);padding:6px}
+.sheet{position:fixed;z-index:20;right:0;top:0;bottom:0;width:min(400px,100%);background:var(--card);border-left:2px solid var(--line);
+  box-shadow:-10px 0 0 rgba(43,34,64,.18);padding:calc(18px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) 18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+@media (max-width:640px){.sheet{top:auto;left:0;width:100%;max-height:84%;border-left:0;border-top:2px solid var(--line);border-radius:20px 20px 0 0;padding-left:max(18px,env(safe-area-inset-left,0px))}}
+.head{display:flex;gap:14px;align-items:center}
+.head canvas{width:76px;height:88px;background:linear-gradient(var(--sky2),var(--sky3));border:2px solid var(--line);border-radius:14px;flex:none}
+.sheet h3{font-family:var(--title);font-style:italic;font-size:30px;margin:0;line-height:1}
+.role{color:var(--muted);font-weight:700;font-size:14px;margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.close{margin-left:auto;align-self:flex-start;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;width:36px;height:36px;font-size:18px;font-weight:800;cursor:pointer;flex:none}
+.sheet p{margin:0}
+.box{border:2px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.box h4{margin:0 0 8px;font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+dl.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:14px}
+dl.kv dt{color:var(--muted);font-weight:700} dl.kv dd{margin:0;font-variant-numeric:tabular-nums;min-width:0}
+.runs{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
+.runs i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1.5px solid var(--line)}
+.phrase{font-family:var(--mono);font-size:14px;background:#f1eafc;border:2px solid var(--line);padding:6px 10px;border-radius:10px;display:inline-block}
+.note{font-size:12.5px;color:var(--muted);font-weight:700}
+footer{font-size:12.5px;color:var(--muted);font-weight:700}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <header class="top">
-    <div class="brand"><div class="emblem" aria-hidden="true"><i></i><i></i><i></i></div><div><h1>QG de Ryan<span>.</span></h1><p>La ville des agents IA</p></div></div>
-    <div class="header-actions">
-      <span class="live" id="live" role="status">Synchronisation n8n…</span>
-      <label class="theme-label" for="theme">Ambiance</label>
-      <select id="theme" title="Auto suit l’heure de la Martinique">
-        <option value="auto">Auto</option><option value="day">Jour</option><option value="night">Nuit</option>
-      </select>
-      <button id="refresh" class="icon" type="button" aria-label="Actualiser n8n" title="Actualiser n8n">↻</button>
+<section class="hero">
+  <div class="titlecard"><h1>MON <em>QG</em></h1><p>· D'AGENTS IA ·</p></div>
+  <div class="sceneWrap" id="sceneWrap">
+    <div class="scene" id="scene">
+      <canvas id="cv" aria-label="QG en pixel art : salles par pôle avec les agents à leur bureau"></canvas>
+      <div id="plates"></div>
+      <div class="tip" id="tip" hidden></div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <section class="viewport" id="viewport" aria-label="Ville interactive">
-    <div class="viewport-bar">
-      <div class="view-switch" role="group" aria-label="Vue de la ville">
-        <button id="mapView" type="button" aria-pressed="true">Carte</button>
-        <button id="walkView" type="button" aria-pressed="false">Première personne</button>
-      </div>
-      <div class="finder"><label class="sr" for="findAgent">Rechercher un agent</label><input id="findAgent" type="search" placeholder="Nom, mission, SAV…" autocomplete="off" aria-controls="found"><div id="found" class="found" hidden></div></div>
-      <div class="district"><i aria-hidden="true"></i><span id="district">Vue de la ville</span></div>
-    </div>
-    <div id="mapScroll" class="map-scroll">
-      <div id="map" class="map"><canvas id="city" aria-hidden="true"></canvas><div id="landmarks"></div><div id="markers"></div></div>
-    </div>
-    <div id="walk" class="walk" hidden>
-      <canvas id="world3d" aria-hidden="true"></canvas>
-      <canvas id="street" tabindex="0" aria-label="Vue de la ville à la première personne" aria-describedby="walkHelp"></canvas>
-      <span class="reticle" aria-hidden="true"></span>
-      <button id="interact" class="interact" type="button" hidden>Parler <kbd>E</kbd></button>
-      <div class="walk-controls">
-        <div class="pad" aria-label="Déplacements"><button data-key="w" aria-label="Avancer">↑</button><button data-key="a" aria-label="Gauche">←</button><button data-key="s" aria-label="Reculer">↓</button><button data-key="d" aria-label="Droite">→</button></div>
-        <div class="turn" aria-label="Orientation"><button data-key="arrowleft" aria-label="Tourner à gauche">↶</button><button data-key="arrowright" aria-label="Tourner à droite">↷</button></div>
-      </div>
-    </div>
-    <div id="viewportFlash" aria-hidden="true"></div>
-    <div id="dialogue" class="dialogue" hidden aria-label="Conversation"></div>
-    <div class="viewport-foot">
-      <div class="legend"><span><i class="working"></i>En cours</span><span><i class="idle"></i>Disponible</span><span><i class="paused"></i>En pause</span><span><i class="error"></i>Erreur</span></div>
-      <p id="mapHelp">Sélectionne un agent pour lui parler.</p>
-      <p id="walkHelp" hidden><span class="desktop-help">ZQSD / WASD pour se déplacer · ← → ou glisser pour regarder · E pour interagir</span><span class="touch-help">Utilise les flèches pour te déplacer. Glisse pour regarder, puis touche le bouton pour interagir.</span></p>
-    </div>
-  </section>
-
+<div class="wrap">
+  <div class="bar">
+    <span class="live" id="live"><i></i><span>Chargement…</span></span>
+    <button class="btn" id="refresh" type="button">Actualiser</button>
+  </div>
   <section class="stats" aria-label="Résumé">
-    <div><span>Agents</span><strong id="stAgents">–</strong></div>
-    <div><span>Workflows n8n publiés</span><strong id="stOn">–</strong></div>
-    <div><span>Exécutions · 24 h</span><strong id="st24">–</strong></div>
-    <div><span>Erreurs · 7 j</span><strong id="stErr">–</strong></div>
+    <div class="stat"><b id="stAgents">–</b><span>agents au QG</span></div>
+    <div class="stat"><b id="stOn">–</b><span>workflows n8n publiés</span></div>
+    <div class="stat"><b id="st24">–</b><span>exécutions n8n sur 24 h</span></div>
+    <div class="stat"><b id="stErr">–</b><span>erreurs n8n sur 7 jours</span></div>
   </section>
-  <section class="directory" aria-labelledby="team"><h2 id="team">Les agents</h2><div class="roster" id="roster"></div></section>
-</main>
+  <div class="legend">
+    <span><i class="sw" style="background:#ea4b71"></i>n8n</span>
+    <span><i class="sw" style="background:#d97757"></i>Claude</span>
+    <span><i class="sw" style="background:#10a37f"></i>GPT</span>
+    <span><i class="sw" style="background:#3fbf6a;border-radius:50%"></i>a tourné dans les 24 h</span>
+    <span><i class="sw" style="background:#d64545;border-radius:50%"></i>erreur</span>
+    <span>Zz en pause</span>
+  </div>
+  <section class="roster" id="roster" aria-label="Effectif par pôle"></section>
+  <footer>Pour ajouter un agent : une ligne dans le Google Sheet « QG Agents », puis Actualiser.</footer>
+</div>
+
 <aside class="sheet" id="sheet" hidden aria-label="Fiche agent"></aside>
+
 <script>
+/* URL de l'API (workflow n8n « QG - API agents »). Remplacée automatiquement quand la page est servie par n8n. */
 const API_URL = "https://ryanchl.app.n8n.cloud/webhook/qg-077028196f-data";
-const TZ = "America/Martinique";
-const W = 1200, H = 570, HOURS = 3600000;
-const DISTRICTS = [
-  ["acose","Acose","E-commerce","#61f3b2",40,32,1],
-  ["direction","Direction","Ryan","#ffad7b",333,32,2],
-  ["freelance","Freelance IA","Prospection","#77a3ff",626,32,1],
-  ["labo","Labo","Outils","#c18dff",919,32,1],
-  ["clients","Clients","Réseaux sociaux","#ff7bcc",40,212,1],
-  ["cafe","Café-restaurant","Pause fictive","#ffd07f",333,212,0],
-  ["parc","Parc","Promenade","#62f1d8",626,212,0],
-  ["safti","Immobilier SAFTI","Mandataire","#ffb65f",919,212,1],
-  ["perso","Perso","Veilles & assistants","#52deff",40,392,1],
-  ["promenade","Promenade","Bord de l’eau","#779fff",333,392,0],
-  ["reunion","Agora","Place de la ville","#c3a2ff",919,392,0],
-].map(([id,label,sub,color,x,y,office])=>({id,label,sub,color,x,y,office,w:id==="promenade"?534:241,h:140}));
-const BY_DISTRICT = new Map(DISTRICTS.map(d=>[d.id,d]));
-const ROADS_X = [19,307,600,893,1181], ROADS_Y = [193,373,549];
-const TOOLS = {n8n:{label:"n8n",color:"#ff7191"}, claude:{label:"Claude",color:"#f0a17e"}, gpt:{label:"ChatGPT",color:"#6ae2b6"}};
+
+/* Agents par défaut, affichés si l'API ne répond pas. La vraie liste vit dans le Google Sheet « QG Agents ». */
+const DEFAULT_AGENTS = [];
+
+/* ============ plan du QG ============ */
+const W=45, D=35, M=3.5;
+const ROOMS = [
+  {id:"acose",     label:"Acose",            sub:"E-commerce",   rect:[1,1.5,14,11],     color:"#4fbf6e", kind:"office"},
+  {id:"direction", label:"Direction",        sub:"Ryan",         rect:[16,1,29,10.5],   color:"#d9a441", kind:"boss"},
+  {id:"freelance", label:"Freelance IA",     sub:"Prospection",  rect:[31,1.5,44,11],   color:"#5b8fe0", kind:"office"},
+  {id:"labo",      label:"Labo",             sub:"Outils",       rect:[1,13,14,22.5],  color:"#9b7be0", kind:"office"},
+  {id:"cafe",      label:"Café",             sub:"",             rect:[16,13,29,22.5], color:"#c48a5a", kind:"cafe"},
+  {id:"safti",     label:"Immobilier SAFTI", sub:"Mandataire",   rect:[31,13,44,22.5], color:"#f29c4b", kind:"office"},
+  {id:"clients",   label:"Clients",          sub:"",             rect:[1,24.5,14,34],  color:"#ee6f9a", kind:"office"},
+  {id:"perso",     label:"Perso",            sub:"",             rect:[16,24.5,29,34], color:"#36b8aa", kind:"office"},
+  {id:"reunion",   label:"Salle de réunion", sub:"",             rect:[31,24.5,44,34], color:"#7f93c4", kind:"meeting"},
+];
+const POLE_IDS = ROOMS.filter(r=>r.kind==="office").map(r=>r.id);
+const TOOLS = {n8n:{label:"n8n",color:"#ea4b71"}, claude:{label:"Claude",color:"#d97757"}, gpt:{label:"GPT",color:"#10a37f"}};
 const STATUS = {
-  working:["En cours","#70f0b3"], idle:["Disponible","#83e9fb"], paused:["En pause","#929ab4"],
-  error:["Erreur","#ff7f9b"], missing:["Introuvable dans n8n","#ff7f9b"],
-  demand:["À la demande","#83e9fb"], unknown:["Statut inconnu","#929ab4"],
+  working:{label:"Au travail",cls:"s-working"}, idle:{label:"En veille",cls:"s-idle"}, paused:{label:"En pause",cls:"s-paused"},
+  error:{label:"Erreur",cls:"s-error"}, missing:{label:"Introuvable dans n8n",cls:"s-missing"},
+  demand:{label:"À la demande",cls:"s-demand"}, unknown:{label:"Statut inconnu",cls:"s-unknown"},
 };
-const RYAN = {id:"ryan",nom:"Ryan",role:"Direction",outil:"boss",pole:"direction"};
-const state = {agents:[],wfs:null,execs:null,workflowById:new Map(),runsById:new Map(),at:null,busy:false};
-const by = id => document.getElementById(id);
-const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function hash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h;}
-const clamp = (x,a,b) => Math.min(b,Math.max(a,x));
-const fold = s => String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-const OS_REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
-const realTime = new Intl.DateTimeFormat("fr-FR",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
-const fmtDate = s => new Date(s).toLocaleString("fr-FR",{timeZone:TZ,day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
-const isFailure = e => ["error","crashed","failed"].includes(e.status);
-const runTime = e => Date.parse(e.startedAt||e.createdAt);
-const wfOf = a => state.workflowById.get(a.n8nId);
-const execsOf = a => state.runsById.get(a.n8nId)||[];
-const isInstagram = a => a.outil!=="n8n" && /^(iris|instagram|unfollow)/.test(fold(a.nom+" "+a.role)) && /instagram|unfollow/.test(fold(a.role));
-const isScheduled = a => a.outil==="gpt" && /planifie/.test(fold(a.phrase));
-const glyph = a => a.outil==="boss"?"#ffc38e":TOOLS[a.outil].color;
-const storage = {
-  get(key){try{return localStorage.getItem("ryan-qg:"+key);}catch{return null;}},
-  set(key,value){try{localStorage.setItem("ryan-qg:"+key,value);return true;}catch{return false;}},
-};
+const RYAN={id:"ryan",nom:"Ryan",role:"Direction",outil:"boss",pole:"direction"};
+
+/* ============ état ============ */
+const state={agents:normalize(DEFAULT_AGENTS), wfs:null, execs:null, at:null, msg:""};
 function normalize(list){
   return (Array.isArray(list)?list:[]).filter(a=>a&&(a.id||a.nom)).map((a,i)=>{
     const outil=String(a.outil||"claude").toLowerCase().trim();
-    const pole=String(a.pole||"").toLowerCase().trim();
-    return {id:String(a.id||("a"+i)).trim(),nom:String(a.nom||a.id).trim(),role:String(a.role||"").trim(),
-      outil:Object.hasOwn(TOOLS,outil)?outil:"claude",pole:BY_DISTRICT.get(pole)?.office===1?pole:"labo",
-      desc:String(a.description||a.desc||"").trim(),declencheur:String(a.declencheur||"").trim(),
-      phrase:String(a.phrase||"").trim(),n8nId:String(a.n8n_id||a.n8nId||"").trim()};
+    let pole=String(a.pole||"").toLowerCase().trim(); if(!POLE_IDS.includes(pole)) pole="labo";
+    return {id:String(a.id||("a"+i)).trim(), nom:String(a.nom||a.id).trim(), role:String(a.role||"").trim(),
+      outil:TOOLS[outil]?outil:"claude", pole, desc:String(a.description||a.desc||"").trim(),
+      declencheur:String(a.declencheur||"").trim(), phrase:String(a.phrase||"").trim(), n8nId:String(a.n8n_id||a.n8nId||"").trim()};
   });
 }
-function rosterData(agents, workflows){
-  const known=new Set(agents.map(a=>a.n8nId));
-  const extras=(workflows||[]).filter(w=>w.id&&!known.has(w.id)).map(w=>({
-    id:"wf-"+w.id,nom:"Nouvel agent",role:w.name,outil:"n8n",pole:"labo",
-    desc:w.description||"À ajouter au Google Sheet QG Agents.",n8nId:w.id,
-  }));
-  return [...new Map([...agents,...extras].filter(a=>a.id!==RYAN.id).map(a=>[a.id,a])).values()];
-}
-function statusOf(a){
-  if(a.outil==="boss")return "idle";
-  if(a.outil!=="n8n")return "demand";
-  if(!state.wfs)return "unknown";
-  const w=wfOf(a), runs=execsOf(a);
-  if(!w)return "missing";
-  if(runs.some(e=>e.status==="running"&&!e.stoppedAt&&Date.now()-runTime(e)<24*HOURS))return "working";
-  if(runs[0]&&isFailure(runs[0]))return "error";
-  return w.active?"idle":"paused";
-}
-function workflowUrl(a){
-  if(a.outil!=="n8n"||!a.n8nId||!wfOf(a))return "";
-  return new URL("/workflow/"+encodeURIComponent(a.n8nId),API_URL).href;
-}
-function pill(a){
-  const status=statusOf(a);
-  return '<span class="pill s-'+status+'">'+esc(STATUS[status][0])+'</span>';
-}
-function chip(a){
-  return a.outil==="boss"?"":'<span class="chip" style="--badge:'+glyph(a)+'">'+esc(TOOLS[a.outil].label)+'</span>';
-}
-function workflowAction(a){
-  const href=workflowUrl(a);
-  return href?'<a class="action primary" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">Ouvrir dans n8n ↗</a>':"";
-}
-function realLink(a){
-  if(isScheduled(a))return '<a class="action" href="https://chatgpt.com/schedules" target="_blank" rel="noopener noreferrer">Tâches ChatGPT ↗</a>';
-  if(a.outil==="gpt")return '<a class="action" href="https://chatgpt.com/gpts" target="_blank" rel="noopener noreferrer">Explorer les GPT ↗</a>';
-  return "";
-}
-
-let night=true;
-const theme=by("theme"), savedTheme=storage.get("theme");
-theme.value=["day","night","auto"].includes(savedTheme)?savedTheme:"auto";
-function updateTheme(){
-  const hour=Number(realTime.formatToParts(new Date()).find(p=>p.type==="hour")?.value);
-  night=theme.value==="night"||(theme.value==="auto"&&(hour<6||hour>=18));
-  document.documentElement.dataset.theme=night?"night":"day";
-  document.querySelector('meta[name="theme-color"]').content=night?"#080914":"#e8eaf8";
-  mapDirty=true;
-}
-theme.addEventListener("change",()=>{storage.set("theme",theme.value);updateTheme();});
-
-const makePoint = (x,y) => ({x,y});
-const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
-const player = {x:589,y:417,angle:-1.79};
-const entities=new Map();
-const VISITS=["cafe","parc","promenade","reunion"];
-const markers=by("markers");
-const deskColumns=[26,54,81,104,144,172,205];
-const homeOf=(d,i)=>makePoint(d.x+deskColumns[i%7],d.y+74+(Math.floor(i/7)%3)*23);
-function route(from,to,fromLane,toLane,seed=0){
-  const columns=ROADS_X.slice(1,-1);
-  const cost=x=>Math.abs(from.x-x)+Math.abs(to.x-x);
-  const best=Math.min(...columns.map(cost));
-  const options=columns.filter(x=>cost(x)<=best+35);
-  const spine=options[seed%options.length];
-  const fromRoom=roomAt(from.x,from.y),toRoom=roomAt(to.x,to.y);
-  if(fromRoom===toRoom&&fromRoom)return [from,to];
-  const start=fromRoom?fromRoom.door:from.x,end=toRoom?toRoom.door:to.x;
-  const via=[from];
-  if(fromRoom)via.push(makePoint(start,from.y));
-  via.push(makePoint(start,fromLane));
-  if(fromLane!==toLane)via.push(makePoint(spine,fromLane),makePoint(spine,toLane));
-  via.push(makePoint(end,toLane));
-  if(toRoom)via.push(makePoint(end,to.y));
-  via.push(to);
-  return via.filter((p,i)=>!i||distance(p,via[i-1])>.1);
-}
-function visitOf(entity,now){
-  const seed=entity.seed, phase=(now/1000+seed%180)%180;
-  if(entity.status==="working"||entity.status==="error"||phase<54||phase>=160||entity.stayUntil>now)return {target:entity.home,lane:entity.homeLane,place:entity.agent.pole};
-  const place=VISITS[(Math.floor((now/1000+seed%180)/180)+seed)%VISITS.length];
-  const d=BY_DISTRICT.get(place);
-  if(place==="cafe"){
-    const seats=cafeSeats(ROOMS.get(place)), seat=seats[seed%seats.length];
-    return {target:makePoint(seat.x,seat.y+9.4),lane:d.y+161,place};
+function allAgents(){
+  const list=state.agents.slice();
+  if(state.wfs){
+    const known=new Set(list.filter(a=>a.n8nId).map(a=>a.n8nId));
+    state.wfs.filter(w=>!known.has(w.id)).forEach(w=>list.push({id:"wf-"+w.id,nom:"Nouvel agent",role:w.name,outil:"n8n",pole:"labo",
+      desc:w.description||"Workflow n8n pas encore ajouté au Sheet.",declencheur:"",phrase:"",n8nId:w.id}));
   }
-  return {target:makePoint(d.x+38+(seed%7)*27,d.y+88+((seed>>3)&1)*24),lane:d.y+161,place};
-}
-function syncEntities(){
-  const remaining=new Set(entities.keys());
-  const slots=new Map();
-  for(const a of [RYAN,...state.agents]){
-    const d=BY_DISTRICT.get(a.pole), i=slots.get(a.pole)||0;
-    slots.set(a.pole,i+1);
-    const home=a.id===RYAN.id?makePoint(d.x+121,d.y+109):homeOf(d,i);
-    let entity=entities.get(a.id);
-    if(!entity){
-      const button=document.createElement("button");
-      button.type="button";button.className="marker"+(a.id===RYAN.id?" player":"");
-      button.setAttribute("aria-controls","dialogue");button.setAttribute("aria-expanded","false");
-      button.addEventListener("click",()=>openDialogue(a.id,button));
-      entity={pos:a.id===RYAN.id?player:{...home},button,seed:hash(a.id),path:[],walking:false,place:a.pole};
-      entities.set(a.id,entity);markers.append(button);
-    }
-    const st=statusOf(a);
-    if(entity.status!==st||!entity.button.firstChild)entity.button.replaceChildren(avatar(a,st));
-    entity.status=st;entity.agent=a;entity.home=home;entity.homeLane=d.y+161;
-    entity.button.dataset.name=a.nom;
-    entity.button.setAttribute("aria-label",a.nom+" · "+a.role);
-    entity.button.style.setProperty("--glow",a.id===RYAN.id?"#ffbb86":STATUS[st][1]);
-    remaining.delete(a.id);
-  }
-  for(const id of remaining){entities.get(id).button.remove();entities.delete(id);}
-  mapDirty=true;
-}
-function updateAgents(now,dt){
-  for(const e of entities.values()){
-    if(e.agent.id===RYAN.id)continue;
-    const destination=visitOf(e,now);
-    if(e.status==="working"||OS_REDUCED.matches){
-      e.pos={...e.home};e.path=[];e.walking=false;e.targetKey=null;e.place=e.agent.pole;e.lane=e.homeLane;
-      continue;
-    }
-    if(!e.targetKey && destination.place===e.agent.pole && distance(e.pos,e.home)<.1){e.targetKey=destination.place;e.place=destination.place;e.lane=e.homeLane;}
-    if(e.targetKey!==destination.place){
-      e.path=route({...e.pos},destination.target,e.lane??e.homeLane,destination.lane,e.seed).slice(1);
-      e.targetKey=destination.place;e.lane=destination.lane;
-    }
-    const next=e.path[0];
-    e.walking=!!next;
-    if(!next){e.place=destination.place;continue;}
-    const gap=distance(e.pos,next),step=(43+e.seed%13)*dt;
-    if(gap<=step){e.pos={...next};e.path.shift();}
-    else if(step>0){e.pos.x+=(next.x-e.pos.x)*step/gap;e.pos.y+=(next.y-e.pos.y)*step/gap;}
-    e.place="walk";
-  }
-}
-function goToDesk(id){
-  const e=entities.get(id);
-  if(!e)return;
-  if(id===RYAN.id){openDialogue(id);return;}
-  e.stayUntil=Date.now()+90000;e.targetKey=null;e.path=[];e.pos={...e.home};e.place=e.agent.pole;e.lane=e.homeLane;
-  activeRoom=ROOMS.get(e.agent.pole)||null;
-  if(activeRoom)renderer?.world(activeRoom);
-  const offsets=[[23,9],[-23,9],[24,0],[-24,0],[0,23],[0,-23],[17,8],[-17,8],[14,-12],[-14,-12]];
-  const offset=offsets.find(([x,y])=>canStand(e.home.x+x,e.home.y+y))||[0,6];
-  player.x=e.home.x+offset[0];player.y=e.home.y+offset[1];
-  player.angle=Math.atan2(-offset[1],-offset[0]);pitch=-.07;
-  by("walk").classList.toggle("indoors",!!activeRoom);
-  nearInteraction=null;hoverSpots=[];keys.clear();
-  const scroll=by("mapScroll"), map=by("map");
-  scroll.scrollTo({left:player.x/W*map.clientWidth-scroll.clientWidth/2,behavior:OS_REDUCED.matches?"instant":"smooth"});
-  by("viewport").scrollIntoView({block:"start",behavior:OS_REDUCED.matches?"instant":"smooth"});
-  openDialogue(id,firstPerson?street:document.activeElement);
-  if(!OS_REDUCED.matches)by("viewportFlash").animate([{opacity:.44},{opacity:0}],{duration:420,easing:"ease-out"});
-}
-
-
-const city=by("city"), street=by("street");
-const mapCtx=city.getContext("2d"), streetCtx=street.getContext("2d");
-let mapDirty=true;
-const FACADES = DISTRICTS.filter(d=>d.office||d.id==="cafe").map(d=>({x:d.x+15,y:d.y+15,w:d.w-30,h:121,z:d.office===2?94:60,color:d.color}));
-const props = DISTRICTS.flatMap(d=>{
-  const list=[];
-  for(const x of [d.x+10,d.x+d.w-10])for(const y of [d.y+20,d.y+126])list.push({x,y,z:29,type:"lamp",color:d.color});
-  if(d.id==="parc"||d.id==="promenade")for(let i=0;i<7;i++)list.push({x:d.x+38+i*28,y:d.y+44+(i%2)*17,z:22,type:"tree",color:d.color});
-  if(d.id==="cafe")for(let i=0;i<5;i++)list.push({x:d.x+38+i*40,y:d.y+42+(i%2)*18,z:24,type:"table",color:d.color});
-  if(d.id==="reunion")for(let i=0;i<4;i++)list.push({x:d.x+51+i*46,y:d.y+45,z:19,type:"tree",color:d.color});
   return list;
-});
-function round(g,x,y,w,h,r,fill,stroke,width=1){
-  g.beginPath();g.roundRect(x,y,w,h,r);
-  if(fill){g.fillStyle=fill;g.fill();}
-  if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke();}
 }
-function ellipse(g,x,y,rx,ry,c){
-  g.beginPath();g.ellipse(x,y,rx,ry,0,0,2*Math.PI);g.fillStyle=c;g.fill();
+const wfOf=a=>a.n8nId&&state.wfs?state.wfs.find(w=>w.id===a.n8nId):null;
+const execsOf=a=>a.n8nId&&state.execs?state.execs.filter(e=>e.workflowId===a.n8nId):[];
+const H=3600e3;
+function statusOf(a){
+  if(a.outil==="boss") return "working";
+  if(a.outil!=="n8n") return "demand";
+  if(!state.wfs) return "unknown";
+  const w=wfOf(a); if(!w) return "missing";
+  const last=execsOf(a)[0];
+  if(last&&(last.status==="error"||last.status==="crashed")) return "error";
+  if(!w.active) return "paused";
+  if(last&&Date.now()-Date.parse(last.startedAt)<24*H) return "working";
+  return "idle";
 }
-function line(g,points,color,width){
-  g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));
-  g.lineCap="round";g.lineJoin="round";g.strokeStyle=color;g.lineWidth=width;g.stroke();
-}
-function glowLine(g,path,c,width=1,blur=14){
-  g.save();g.shadowColor=c;g.shadowBlur=night?blur:blur*.35;
-  line(g,path,c,width);g.restore();
-}
-function groundGradient(g,x0,y0,x1,y1,a,b){
-  const color=g.createLinearGradient(x0,y0,x1,y1);color.addColorStop(0,a);color.addColorStop(1,b);return color;
-}
-function drawMap(){
-  const g=mapCtx;g.setTransform(city.width/W,0,0,city.height/H,0,0);
-  g.fillStyle=groundGradient(g,0,0,W,H,night?"#0c1026":"#b9c9e6",night?"#202044":"#e4d8eb");g.fillRect(0,0,W,H);
-  g.lineWidth=1;g.strokeStyle=night?"#ad9afa0c":"#273c740b";
-  g.beginPath();for(let x=0;x<W;x+=16){g.moveTo(x,0);g.lineTo(x,H);}
-  for(let y=0;y<H;y+=16){g.moveTo(0,y);g.lineTo(W,y);}g.stroke();
-  for(const x of ROADS_X){
-    line(g,[[x,7],[x,H-8]],night?"#11142a":"#d6deef",26);
-    g.setLineDash([6,10]);line(g,[[x,10],[x,H-10]],night?"#677aa374":"#6c77a95b",1);g.setLineDash([]);
-  }
-  for(const y of ROADS_Y){
-    line(g,[[14,y],[W-13,y]],night?"#11142a":"#d6deef",27);
-    g.setLineDash([7,11]);line(g,[[18,y],[W-16,y]],night?"#677aa374":"#6c77a95b",1);g.setLineDash([]);
-  }
-  for(const x of ROADS_X.slice(1,-1))for(const y of ROADS_Y.slice(0,-1)){
-    round(g,x-14,y-14,28,28,9,night?"#1e2544":"#dde7fa",night?"#6da0e8a0":"#82a3cd");
-    for(let i=-6;i<=6;i+=4)line(g,[[x+i,y-5],[x+i,y+5]],night?"#a7c7fd77":"#506ba280",1);
-  }
-  for(const d of DISTRICTS){
-    const {x,y,w,h,color}=d;
-    round(g,x-1,y+5,w+2,h+4,23,night?"#090d21":"#8a99bf75");
-    round(g,x,y,w,h,22,groundGradient(g,x,y,x+w,y+h,night?"#1e2544":"#e9effb",night?"#151930":"#c9d1e9"),color+(night?"60":"9c"),1.2);
-    glowLine(g,[[x+15,y+h-5],[x+w-15,y+h-5]],color+(night?"9c":"bd"),1.2,12);
-    if(d.office||d.id==="cafe"){
-      // Roofs are drawn after the blocks so entrances and markers stay aligned.
-    }else if(d.id==="parc"||d.id==="reunion"){
-      round(g,x+19,y+18,w-38,58,22,night?"#163949":"#a5e0d9",color+"90");
-      round(g,x+28,y+27,w-56,40,17,null,color+"88");
-      ellipse(g,x+w/2,y+50,21,13,night?"#236390":"#67ade8");
-      ellipse(g,x+w/2,y+46,14,7,night?"#7af7f0":"#bbf9ff");
-    }else{
-      const lx=x+18,ly=y+21;
-      round(g,lx,ly,w-36,58,22,groundGradient(g,lx,ly,lx+w,ly+50,night?"#173c64":"#94c6ff",night?"#263175":"#a9a7ef"),color+"9a");
-      for(let i=0;i<28;i++){
-        const ox=lx+15+(i*61)%(w-66),oy=ly+8+(i*31)%43;
-        line(g,[[ox,oy],[ox+6+i%11,oy]],color+"62",1);
-      }
-      glowLine(g,[[x+23,y+86],[x+w-23,y+86]],"#74a8ffba",2);
-      for(let i=0;i<7;i++)round(g,x+48+i*67,y+111,31,5,2,"#809af599");
-    }
-  }
-  for(const b of FACADES)drawRoof(g,b);
-  for(const p of props){
-    if(p.type==="tree"){
-      ellipse(g,p.x+4,p.y+5,12,8,"#080f2b4d");
-      ellipse(g,p.x,p.y,11,9,night?"#237a7d":"#398e7b");
-      ellipse(g,p.x-2,p.y-2,7,6,night?"#55b69f":"#8bd3a0");
-    }else if(p.type==="lamp"){
-      ellipse(g,p.x,p.y,7,5,p.color+"17");
-      ellipse(g,p.x,p.y,2.4,2,p.color);
-    }
-  }
-}
-function drawRoof(g,b){
-  const {x,y,w,h,z,color}=b, depth=z>80?13:9;
-  round(g,x+4,y+depth+3,w,h,13,night?"#080c24c4":"#566c9b64");
-  round(g,x,y+depth,w,h,13,night?"#25345b":"#8fa5cd",color+"79");
-  round(g,x,y,w,h,13,groundGradient(g,x,y,x+w,y+h,night?"#34436c":"#d9e3f2",night?"#1b2647":"#9dadd5"),color+(night?"a2":"e6"),1.6);
-  round(g,x+9,y+7,w-18,h-14,9,night?"#192540":"#afbfde",color+"53");
-  round(g,x+w-51,y+11,34,h-22,6,night?"#26375a":"#c0d0e7",color+"55");
-  for(let i=0;i<10;i++){
-    const sx=x+20+i*(w-65)/10;
-    line(g,[[sx,y+17],[sx,y+h-17]],color+(night?"34":"6d"),1);
-    round(g,sx,y+h+3,5,3,1,color+(night?"af":"ec"));
-  }
-  glowLine(g,[[x+12,y+h-4],[x+w-12,y+h-4]],color,1.8);
-  round(g,x+w-42,y+19,16,16,4,null,color+"b2");
-  line(g,[[x+w-39,y+27],[x+w-29,y+27]],color,1);
-}
-function placeLandmarks(){
-  for(const d of DISTRICTS){
-    const label=document.createElement("span");
-    label.className="landmark";label.style.left=(d.x+9)/W*100+"%";label.style.top=(d.y+12)/H*100+"%";
-    label.style.setProperty("--glow",d.color);
-    label.innerHTML="<i></i>"+esc(d.label);
-    label.title=d.sub;by("landmarks").append(label);
-  }
-}
-const skins=["#efbb96","#d59b75","#b67a50","#8d5739","#edc8a9","#a16a55"];
-const hairs=["#312132","#594036","#241e32","#4c2639","#7c5845","#292434"];
-function drawPerson(g,x,y,scale,a,st,step=0){
-  const seed=hash(a.id), boss=a.id===RYAN.id;
-  const skin=boss?"#a56b48":skins[seed%skins.length], hair=boss?"#211822":hairs[(seed>>>3)%hairs.length], coat=boss?"#24213e":glyph(a);
-  g.save();g.translate(x,y);g.scale(scale,scale);
-  ellipse(g,0,0,8,3,"#090a22a0");
-  if(boss)ellipse(g,0,0,9,3,"#fc9e9260");
-  const stride=step?Math.sin(step)*2.1:0;
-  round(g,-5,-9+stride,4,9,2,"#20243c");
-  round(g,1,-9-stride,4,9,2,"#20243c");
-  round(g,-6,-2+stride,5,2.8,1.3,"#d1d8f6");
-  round(g,1,-2-stride,5,2.8,1.3,"#d1d8f6");
-  g.translate(0,step?-.7*Math.abs(Math.sin(step)):0);
-  round(g,-8,-19-stride/2,4,10,2,coat);
-  round(g,4,-19+stride/2,4,10,2,coat);
-  round(g,-6.8,-21,13.6,13,4,coat);
-  line(g,[[0,-19],[0,-9]],boss?"#fdb699":"#ffffff75",.7);
-  ellipse(g,0,-25,7,7,skin);
-  if(boss){
-    ellipse(g,0,-31,8,5.7,hair);
-    for(let i=0;i<7;i++)ellipse(g,-6+i*2,-32-(i%3)*1.25,2.4,2.2,i%3===0?"#33243a":hair);
-    line(g,[[-3,-21],[0,-19.8],[3,-21]],"#57322c",.7);
-  }else{
-    ellipse(g,0,-29,7,4.2,hair);
-    if(seed%3===0)ellipse(g,5,-25,2.1,4.2,hair);
-  }
-  ellipse(g,-2.3,-25.6,.7,.9,"#222238");ellipse(g,2.3,-25.6,.7,.9,"#222238");
-  if(st==="working"){ellipse(g,8,-20,2,2,STATUS.working[1]);}
-  g.restore();
-}
-function avatar(a,st){
-  const c=document.createElement("canvas");c.width=64;c.height=76;
-  drawPerson(c.getContext("2d"),32,70,1.85,a,st);return c;
-}
-function mapFrame(now){
-  if(mapDirty){drawMap();mapDirty=false;}
-  const map=by("map"), sx=map.clientWidth/W, sy=map.clientHeight/H;
-  for(const e of entities.values()){
-    const bob=e.walking?Math.sin(now/82+e.seed)*1.4:0;
-    e.button.style.transform="translate3d("+e.pos.x*sx+"px,"+(e.pos.y*sy+bob)+"px,0)";
-    e.button.style.zIndex=String(1+Math.floor(e.pos.y/H*99));
-  }
-}
-function layout(){
-  const ratio=Math.min(devicePixelRatio||1,2);
-  city.width=Math.round(by("map").clientWidth*ratio)||W;
-  city.height=Math.round(by("map").clientHeight*ratio)||H;
-  if(!by("walk").hidden){
-    const w=by("walk").clientWidth,h=by("walk").clientHeight, scale=Math.min(devicePixelRatio||1,1.5,1450/w);
-    street.width=worldCanvas.width=Math.round(w*scale);street.height=worldCanvas.height=Math.round(h*scale);
-  }
-  mapDirty=true;
-}
-window.addEventListener("resize",layout);
 
+/* ============ moteur isométrique ============ */
+const OX=(D+2*M)*8+14, OY=46, CW=OX+(W+M+1)*8+14, CH=OY+(W+D+2*M)*4+40;
+const cv=document.getElementById("cv"), ctx=cv.getContext("2d");
+const iso=(x,y,z=0)=>[OX+(x-y)*8, OY+(x+y)*4-z];
+const OUT="#2b2240";
+function hex(c){c=c.replace("#","");return [0,2,4].map(i=>parseInt(c.substr(i,2),16));}
+function mix(c,t,amt){const a=hex(c),b=hex(t);return "#"+a.map((v,i)=>Math.round(v+(b[i]-v)*amt).toString(16).padStart(2,"0")).join("");}
+const light=(c,a)=>mix(c,"#ffffff",a), dark=(c,a)=>mix(c,"#1d1530",a);
+function poly(pts,fill,stroke){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();} if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=.6;ctx.lineJoin="round";ctx.stroke();}}
+function box(x,y,w,d,h,z,c,o=OUT){
+  const top=c.top||c, left=c.left||dark(top,.18), right=c.right||dark(top,.32);
+  poly([iso(x,y+d,z),iso(x+w,y+d,z),iso(x+w,y+d,z+h),iso(x,y+d,z+h)],left,o);
+  poly([iso(x+w,y,z),iso(x+w,y+d,z),iso(x+w,y+d,z+h),iso(x+w,y,z+h)],right,o);
+  poly([iso(x,y,z+h),iso(x+w,y,z+h),iso(x+w,y+d,z+h),iso(x,y+d,z+h)],top,o);
+}
+function tile(x,y,w,d,c,o){poly([iso(x,y),iso(x+w,y),iso(x+w,y+d),iso(x,y+d)],c,o);}
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}
+function hash(s){let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h;}
+const SKINS=["#f6d2b0","#eab88f","#d49a6a","#a8714a","#7a4e32","#f2c6a0"];
+const HAIRS=["#2b1d14","#5a3825","#e0b04e","#1c1c22","#a0522d","#7b2d26","#3b2a52","#e9e3d8"];
 
-const keys=new Set();
-let firstPerson=false, nearInteraction=null, hoverSpots=[], drag=null;
-const districtLabel=by("district"), interact=by("interact"), worldCanvas=by("world3d");
-const PI2=2*Math.PI, EYE=22, FAR=1250, NEAR=1.6;
-const ROOMS=new Map(DISTRICTS.filter(d=>d.office||d.id==="cafe").map(d=>{
-  const cafe=d.id==="cafe", x=d.x+15,y=d.y+15,w=d.w-30,h=121;
-  return [d.id,{d,cafe,x,y,w,h,front:y+h,door:x+w/2,obstacles:[]}];
-}));
-const withinRoom=(room,x,y)=>x>room.x&&x<room.x+room.w&&y>room.y&&y<room.front;
-const roomAt=(x,y)=>[...ROOMS.values()].find(room=>withinRoom(room,x,y))||null;
-const hasArea=(rect,x,y,pad=0)=>x>rect.x-pad&&x<rect.x+rect.w+pad&&y>rect.y-pad&&y<rect.y+rect.h+pad;
-const outsideObstacles=[];
-let activeRoom=null, pitch=-.07, renderer=null, unavailable=false;
-
-function terrainMesh(){
-  const data=[];
-  function triangle(a,b,c,color,shade,glow){
-    const rgb=meshColor(color);
-    for(const v of [a,b,c])data.push(...v,rgb[0]*shade,rgb[1]*shade,rgb[2]*shade,glow);
-  }
-  function quad(a,b,c,d,color,shade=1,glow=0){
-    triangle(a,b,c,color,shade,glow);triangle(a,c,d,color,shade,glow);
-  }
-  function slab(x,y,w,h,z,color,glow=0){
-    quad([x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z],color,1,glow);
-  }
-  function box(x,y,z,w,h,t,color,glow=0){
-    if(w<=0||h<=0||t<=0)return;
-    const a=[x,y,z], b=[x+w,y,z], c=[x+w,y+h,z], d=[x,y+h,z];
-    const A=[x,y,z+t],B=[x+w,y,z+t],C=[x+w,y+h,z+t],D=[x,y+h,z+t];
-    quad(A,B,C,D,color,1.08,glow);quad(d,c,b,a,color,.69,glow);
-    quad(a,b,B,A,color,.73,glow);quad(c,d,D,C,color,.91,glow);
-    quad(b,c,C,B,color,.8,glow);quad(d,a,A,D,color,.98,glow);
-  }
-  function tube(x,y,z,rx,ry,topRx,topRy,height,color,sides=10,glow=0){
-    for(let i=0;i<sides;i++){
-      const a=i*PI2/sides,b=(i+1)*PI2/sides;
-      const bottom=t=>[x+Math.cos(t)*rx,y+Math.sin(t)*ry,z];
-      const top=t=>[x+Math.cos(t)*topRx,y+Math.sin(t)*topRy,z+height];
-      quad(bottom(a),bottom(b),top(b),top(a),color,.84+.18*Math.sin(a+.7),glow);
-      triangle([x,y,z+height],top(a),top(b),color,1.06,glow);
-    }
-  }
-  function crown(x,y,z,rx,ry,rz,color,seed){
-    const rings=[[-.92,.36],[-.47,.86],[.15,1],[.64,.74],[.99,.23]];
-    const count=9, points=rings.map(([e,r],j)=>Array.from({length:count},(_,i)=>{
-      const a=(i+j*.32)*PI2/count, f=.87+noise(seed+i*11+j*67)*.24;
-      return [x+Math.cos(a)*rx*r*f,y+Math.sin(a)*ry*r*f,z+rz*(e+(f-1)*.43)];
-    }));
-    for(let j=0;j<points.length-1;j++)for(let i=0;i<count;i++){
-      const n=(i+1)%count, a=points[j],b=points[j+1];
-      const shade=.61+j*.1+.13*Math.cos(i*PI2/count+.8);
-      triangle(a[i],a[n],b[i],color,shade,0);
-      triangle(a[n],b[n],b[i],color,shade*(.98+noise(seed+i+j*41)*.12),0);
-    }
-    const last=points.at(-1),first=points[0];
-    for(let i=0;i<count;i++){
-      const n=(i+1)%count;
-      triangle(last[i],last[n],[x,y,z+rz],color,1.08,0);
-      triangle(first[n],first[i],[x,y,z-rz],color,.57,0);
-    }
-  }
-  function oval(x,y,z,rx,ry,color,glow=0){
-    for(let i=0;i<16;i++){
-      const a=i*PI2/16,b=(i+1)*PI2/16;
-      triangle([x,y,z],[x+Math.cos(a)*rx,y+Math.sin(a)*ry,z],[x+Math.cos(b)*rx,y+Math.sin(b)*ry,z],color,1,glow);
-    }
-  }
-  return {data,signs:[],triangle,quad,slab,box,tube,crown,oval};
-}
-const meshColors=new Map();
-function meshColor(hex){
-  if(!meshColors.has(hex))meshColors.set(hex,[0,2,4].map(i=>parseInt(hex.replace(/^#/,'').slice(i,i+2),16)/255));
-  return meshColors.get(hex);
-}
-function noise(i){
-  const n=Math.sin(i*91.73+37.12)*43718.219;
-  return n-Math.floor(n);
-}
-function addTree(m,x,y,size,seed,z=2,solid=true){
-  if(solid)outsideObstacles.push({x:x-3,y:y-3,w:6,h:6});
-  m.oval(x+size*.12,y+size*.15,z+.035,size*.39,size*.3,z>2?"405757":"314b4b");
-  m.tube(x,y,z,size*.068,size*.068,size*.042,size*.042,size*.69,"765648",8);
-  const colors=["457a64","577f58","367c75","598a6d","657e5f"];
-  const color=colors[seed%colors.length];
-  m.crown(x,y,z+size*.73,size*.31,size*.3,size*.36,color,seed);
-  m.crown(x-size*.17,y+size*.04,z+size*.61,size*.225,size*.23,size*.25,color,seed+21);
-  m.crown(x+size*.18,y-size*.08,z+size*.72,size*.245,size*.22,size*.26,colors[(seed+1)%colors.length],seed+32);
-}
-function shrubs(m,x,y,z,n,step,seed){
-  for(let i=0;i<n;i++){
-    const r=3+noise(seed+i)*2.5;
-    m.crown(x+i*step,y+noise(seed-i)*2,z+r*.67,r*1.25,r,r,["659965","42745d","498479"][i%3],seed+i);
-    if(i%3===0)m.crown(x+i*step+1,y-2,z+r*1.5,1.35,1.35,.95,"e3a58e",seed-i);
-  }
-}
-function plant(m,x,y,z,seed){
-  m.tube(x,y,z,4,4,5.4,5.4,7,"ac745e",9);
-  m.tube(x,y,z+6.6,5.6,5.6,5.6,5.6,1.15,"d49a7e",9);
-  m.crown(x,y,z+13,5.9,5.2,7.8,"597f66",seed);
-  m.crown(x-3,y,z+16,3,3,6,"7aa272",seed+14);
-}
-function planter(m,x,y,w,h,z,seed){
-  m.box(x,y,z,w,h,3.8,"777a79");
-  m.box(x-.45,y-.45,z+3.6,w+.9,h+.9,1,"a6a6a0");
-  m.slab(x+1.4,y+1.4,w-2.8,h-2.8,z+4.64,"514c42");
-  shrubs(m,x+4,y+h/2,z+4.7,Math.max(1,Math.floor(w/6)),6,seed);
-}
-function bench(m,x,y,z,back=false){
-  m.box(x+3,y+1,z,2.4,6,6,"393e4c");m.box(x+20,y+1,z,2.4,6,6,"393e4c");
-  for(let i=0;i<3;i++)m.box(x,y+i*2.8,z+6,25,2.15,1.35,"ad7958");
-  const rear=y+(back?0:7.6);
-  for(const u of [3.3,20.2])m.box(x+u,rear,z+5,1.8,1.8,10,"474957");
-  for(const v of [10.5,13.4])m.box(x,rear,z+v,25,1.35,2,"b78463");
-}
-function streetLamp(m,x,y,z,side=1){
-  m.tube(x,y,z,2.25,2.25,1.65,1.65,4,"5a5d64",7);
-  m.tube(x,y,z+3,1.1,1.1,.7,.7,35,"555c68",7);
-  const ux=x+(side<0?-9:0);
-  m.box(ux,y-.65,z+36,9,1.3,1.3,"72737b");
-  m.box(x+side*9-3.1,y-2.4,z+35.5,6.2,4.8,2,"484a53");
-  m.box(x+side*9-2.5,y-1.8,z+35.3,5,3.6,.6,"ffe2a2",.93);
-}
-function tileField(m,x,y,w,h,z,stepX,stepY,colors,seed){
-  for(let j=0;j<Math.ceil(h/stepY);j++)for(let i=0;i<Math.ceil(w/stepX);i++){
-    const a=i*stepX,b=j*stepY;
-    m.slab(x+a+.13,y+b+.13,Math.min(stepX,w-a)-.26,Math.min(stepY,h-b)-.26,z,colors[Math.floor(noise(i*13+j*31+seed)*colors.length)]);
-  }
-}
-function windowBay(m,x,y,z,w,h,seed,side="front"){
-  const brown=seed%5===0, pane=brown?"d39d78":seed%4===0?"6b90aa":"506c89", trim="3a4253";
-  const layer=(u,v,a,b,depth,color,glow=0)=>{
-    if(side==="front"||side==="back"){
-      const sign=side==="front"?1:-1;
-      m.box(x+u,y+depth*sign-(sign<0?.65:0),z+v,a,.65,b,color,glow);
-    }else{
-      const sign=side==="right"?1:-1;
-      m.box(x+depth*sign-(sign<0?.65:0),y+u,z+v,.65,a,b,color,glow);
-    }
-  };
-  layer(-.8,-1,w+1.6,h+2,.25,trim);
-  layer(0,0,w,h,1,pane,brown?.55:.08);
-  layer(.9,h*.67,w-1.8,h*.27,1.66,brown?"deb897":"7895ac",brown?.33:.08);
-  if(w>12)layer(w*.53,0,.6,h,1.78,trim);
-  layer(-1.1,-.8,w+2.2,.9,1.88,"a2a4a9");
-}
-function frontStripe(m,x,y,z,w,depth,slope,color){
-  m.quad([x,y,z],[x+w,y,z],[x+w,y+depth,z-slope],[x,y+depth,z-slope],color);
-  m.box(x,y+depth-.4,z-slope-2.2,w,.7,2.3,color);
-}
-function doorFront(m,room,z,inside=false){
-  const {door,front,cafe}=room,y=inside?front-2.35:front+.35;
-  const trim=cafe?"334f4c":"3c4658", panel=cafe?"496c67":"596b80";
-  m.box(door-9,y,0,18,1,z+2,trim);
-  m.box(door-7.4,y+(inside?-.6:.65),.4,14.8,.85,z-.6,panel);
-  for(const side of [-1,1]){
-    m.box(door+side*3.85-3,y+(inside?-1.05:1.15),5.5,6,.45,z-8,"7a9a9e",.18);
-    m.box(door+side*1.6-.42,y+(inside?-1.7:1.7),7,.84,.75,3.1,"e6bc7f",.21);
-  }
-  m.box(door-.42,y+(inside?-1.05:1.15),.6,.84,.45,z-1,trim);
-}
-function addFacade(m,room,seed){
-  const {d,cafe,x,y,w,h,front,door}=room;
-  const schemes=[
-    ["bc8f83","7c6068","e4b59b"],["c2aa99","726875","dcc4aa"],
-    ["869db5","516482","a8b8c5"],["9a89a4","635772","c8a9ba"],
-    ["c19493","825c78","e7b6a6"],["b95d53","733f48","d98b74"],
-    ["a59182","776861","cfb89e"],["8fa8a7","4a6977","b4c6bf"],
+/* personnage Habbo, assis, ancré en (sx,F) */
+function person(g,sx,F,a,t,st){
+  const h=hash(a.id), skin=SKINS[h%SKINS.length], hair=HAIRS[(h>>3)%HAIRS.length];
+  const shirt=a.outil==="boss"?"#2f3a63":TOOLS[a.outil].color;
+  const asleep=st==="paused", bob=(st==="working"&&t%4<2)?.8:0, y=F+(asleep?1.5:0);
+  const parts=[
+    [sx-5.5,F-20,11,12,"#4a4560"],                  // dossier
+    [sx-4.5,y-13,9,9.5,shirt],                       // buste
+    [sx-4,y-22.5-bob,8,8,skin],                      // tête
   ];
-  const [stone,base,trim]=schemes[cafe?5:seed%schemes.length];
-  const height=cafe?41:64+seed%3*13+(d.id==="direction"?20:0), roof=height+3;
-  const plinth=cafe?7:4;
-  m.box(x,y,1,w,h,height,stone);
-  m.box(x-.4,y-.4,1,w+.8,h+.8,plinth,base);
-  m.box(x-1.8,y-1.8,height-2,w+3.6,h+3.6,3.6,trim);
-  m.box(x+1,y+1,height+1.6,w-2,h-2,1.5,base);
-  for(const u of [x+3,x+w-5]){
-    m.box(u,y-.4,plinth,2.3,h+.8,height-plinth-1,trim);
-    m.box(u,front+.16,plinth,2.3,1,height-plinth-1,trim);
-  }
-  for(const end of [y+2,front-3.5]){
-    m.box(x+2,end,height+2.7,w-4,1.5,2.2,trim);
-  }
-  for(const u of [x+2,x+w-3.5])m.box(u,y+2,height+2.7,1.5,h-4,2.2,trim);
-  for(let i=0;i<3;i++){
-    const rx=x+18+noise(seed*13+i*5)*(w-50),ry=y+10+noise(seed*9+i*19)*(h-32);
-    m.box(rx,ry,roof,18,14,4+i,"6e6573");m.box(rx-1,ry-1,roof+4+i,20,16,1.4,"a099a4");
-    for(let l=0;l<4;l++)m.box(rx+2+l*3.6,ry+2,roof+5.5+i,1.25,10,.4,"5b5964");
-  }
-  if(cafe){
-    for(const dx of [-1,1]){
-      const u=door+dx*45-24;
-      windowBay(m,u,front,10,48,13,5);
-      for(let j=1;j<5;j++)m.box(u+j*8,front+1.8,10,.85,.7,13,"51605c");
-      for(let j=0;j<13;j++)frontStripe(m,u-2+j*4,front+.7,26,4,11,3.7,j%2?"e0b48d":"954e54");
-      planter(m,u+3,front+2.9,42,4,1,seed+dx);
-    }
-    for(let j=0;j<5;j++){
-      windowBay(m,x,y+14+j*19,12,12,12,j,"left");
-      windowBay(m,x+w,y+14+j*19,12,12,12,j+4,"right");
-    }
-    for(let j=0;j<4;j++)m.box(x+6,front+.03,28+j*2.5,w-12,.22,.35,"a7554a");
-  }else{
-    for(let floor=0,z=11;z+13<height-3;floor++,z+=17){
-      for(let u=10,i=0;u+16<w-8;u+=22,i++){
-        if(floor||Math.abs(x+u+8-door)>14)windowBay(m,x+u,front,z,16,10,i+seed+floor*7);
-        windowBay(m,x+u,y,z,16,10,i+seed+floor*5,"back");
-      }
-      for(let u=11,i=0;u+12<h-8;u+=19,i++){
-        windowBay(m,x,y+u,z,12,10,i+seed+floor*6,"left");
-        windowBay(m,x+w,y+u,z,12,10,i+seed+floor*8,"right");
-      }
-      if(floor<3)m.box(x-.6,y-.6,z-3,w+1.2,h+1.2,.85,trim);
-    }
-    m.box(door-16,front+.4,22,32,8,2.8,base);
-    m.box(door-16,front+7.8,21.8,32,.65,.95,d.color,.53);
-  }
-  doorFront(m,room,19);
-  const signWidth=cafe?62:Math.max(28,d.label.length*3.7+12);
-  if(!cafe)m.box(door-signWidth/2-.2,front+1.86,25.4,signWidth+.4,1.3,7.2,base);
-  m.signs.push({x:door,y:front+(cafe?1.15:3.18),z:cafe?32.8:29,w:signWidth,h:cafe?8.5:6.7,text:d.label,look:"south",style:cafe?"cafe":"office",accent:d.color});
-  m.box(door-11,front+.6,1.42,22,3,1.1,"9b928d");
-  m.box(door-1,front+3.8,1.48,2,3.3,.12,d.color,.32);
-  for(const dx of [-15,15]){
-    m.box(door+dx-.8,front+1.13,15.2,1.6,1.5,5.5,"55474c");
-    m.box(door+dx-.52,front+2.53,16,1.04,.26,3.9,"ffe0ad",.85);
-  }
+  g.fillStyle=OUT; parts.forEach(p=>g.fillRect(p[0]-.7,p[1]-.7,p[2]+1.4,p[3]+1.4));
+  parts.forEach(p=>{g.fillStyle=p[4];g.fillRect(p[0],p[1],p[2],p[3]);});
+  g.fillStyle=dark(shirt,.25); g.fillRect(sx+1.5,y-13,3,9.5);
+  g.fillStyle=light(shirt,.25); g.fillRect(sx-4.5,y-13,9,1.2);
+  if(a.outil==="boss"){g.fillStyle="#f2c94c";g.fillRect(sx-.6,y-12.5,1.2,5);}
+  g.fillStyle=hair; g.fillRect(sx-4.2,y-23.5-bob,8.4,3.2); g.fillRect(sx-4.2,y-21-bob,1.6,3.5);
+  if(h%3===0){g.fillRect(sx+2.6,y-21-bob,1.6,3);}
+  g.fillStyle="#2b2240";
+  if(asleep){g.fillRect(sx-2.6,y-17.5,2,.8);g.fillRect(sx+.8,y-17.5,2,.8);}
+  else{g.fillRect(sx-2.2,y-18.5-bob,1.2,1.6);g.fillRect(sx+1.2,y-18.5-bob,1.2,1.6);}
+  g.fillStyle=dark(skin,.2); g.fillRect(sx-1,y-16-bob,2,.7);
 }
-function buildOutside(){
-  const m=terrainMesh();
-  m.slab(-950,-900,3100,2250,-.8,"485264");
-  m.slab(0,0,W,H,-.2,"4a515e");
-  for(const x of ROADS_X){
-    m.slab(x-12,0,24,H,.06,"5d626c");
-    for(let y=8;y<H-8;y+=22){
-      if(ROADS_Y.some(v=>Math.abs(v-y)<23))continue;
-      m.slab(x-.32,y,.64,9,.095,"c1a17f");
-    }
-  }
-  for(const y of ROADS_Y){
-    m.slab(0,y-13,W,26,.1,"575d68");
-    for(let x=10;x<W-8;x+=22){
-      if(ROADS_X.some(v=>Math.abs(v-x)<23))continue;
-      m.slab(x,y-.34,9,.68,.15,"c7a687");
-    }
-  }
-  for(const x of ROADS_X.slice(1,-1))for(const y of ROADS_Y.slice(0,-1)){
-    for(let i=0;i<6;i++){
-      const u=x-10.5+i*3.65;
-      m.slab(u,y+15,2.1,5.6,.19,"ded2b7",.06);
-      m.slab(u,y-20.6,2.1,5.6,.19,"ded2b7",.06);
-    }
-    for(const side of [-1,1])for(let i=0;i<6;i++)m.slab(x+side*18-2.6,y-9.8+i*3.9,5.2,2.1,.19,"d9d4c3",.06);
-  }
-  for(const d of DISTRICTS){
-    const {x,y,w,h,id}=d,room=ROOMS.get(id),green=id==="reunion"||id==="parc";
-    m.box(x-4,y-4,0,w+8,h+8,1.35,"9f9695");
-    tileField(m,x-3.85,y-3.85,w+7.7,h+7.7,1.38,11,7,["92939a","9f9da2","a5a0a2","a3a4a8","8d939b"],hash(id));
-    for(const xx of [x+4,x+w-5])streetLamp(m,xx,y+h-5,1.4,xx<x+w/2?1:-1);
-    if(room){
-      addFacade(m,room,DISTRICTS.indexOf(d));
-      for(const u of [x+10,x+w-10]){
-        addTree(m,u,y+h-17,33+Math.round(noise(u)*8),Math.round(u+2),1.42);
-      }
-    }
-    if(green){
-      m.box(x+8,y+12,1.38,w-16,h-28,.7,"677c64");
-      m.slab(x+12,y+54,w-24,24,2.12,"b7a796");
-      m.slab(x+w/2-13,y+15,26,h-35,2.14,"b8aa9d");
-      tileField(m,x+14,y+55,w-28,22,2.15,10,7,["b8ac9d","b8ac9d","b2a292","c4b5a2"],17);
-      for(const [i,yy] of [[0,y+29],[1,y+104]]){
-        for(const [j,xx] of [x+34,x+74,x+w-72,x+w-29].entries()){
-          addTree(m,xx,yy+(j%2)*5,44+Math.round(noise(j+i*17+x)*17),j*7+i*19,2.12);
-        }
-      }
-      for(const u of [x+43,x+w-67]){
-        bench(m,u,y+41,2.12,true);bench(m,u,y+83,2.12);
-      }
-      if(id==="reunion"){
-        m.tube(x+w/2,y+67,2.2,24,19,24,19,3.8,"aca4a6",18);
-        m.tube(x+w/2,y+67,5.95,21,16,21,16,.22,"639fae",18,.18);
-        m.tube(x+w/2,y+67,6,6,6,3,3,10,"b0aaa3",12);
-        m.tube(x+w/2,y+67,15.75,8,8,10,10,1.7,"c5bbb2",12);
-        m.tube(x+w/2,y+67,17.42,8,8,8,8,.35,"8ac1c5",12,.25);
-        outsideObstacles.push({x:x+w/2-20,y:y+52,w:40,h:30});
-      }else{
-        m.slab(x+105,y+49,31,34,2.17,"d2b69a");
-        for(const xx of [x+109,x+128])for(const yy of [y+53,y+77])m.box(xx,yy,2.2,2,2,21,"885d50");
-        for(let i=0;i<8;i++)m.box(x+104+i*4.4,y+50,23.2,2.2,31,1.6,"ae7c60");
-        m.box(x+105,y+53,22.2,28,2,2,"8a6558");m.box(x+105,y+77,22.2,28,2,2,"8a6558");
-      }
-      const xx=x+w/2;
-      if(id==="parc"){
-        m.box(xx-12,y+h-7,1.38,1.35,1.35,13,"626b6d");
-        m.box(xx+10,y+h-7,1.38,1.35,1.35,13,"626b6d");
-        m.signs.push({x:xx,y:y+h-5.3,z:13,w:28,h:6,text:"Parc",look:"south",style:"park",accent:d.color});
-      }
-    }
-    if(id==="promenade"){
-      m.box(x+8,y+14,1.38,w-16,65,.4,"9e8e82");
-      m.slab(x+8,y+14,w-16,27,1.9,"688071");
-      for(let i=0;i<11;i++){
-        const xx=x+22+i*49,yy=y+24+(i%2)*5;
-        addTree(m,xx,yy,40+Math.round(noise(i)*12),i+13,1.94);
-        if(i%2===0)bench(m,xx+10,y+56,1.83);
-      }
-      m.slab(0,H+1,W,174,.22,"578593",.14);
-      for(let i=0;i<85;i++){
-        const xx=noise(i*13+2)*W,yy=H+8+noise(i*19)*156;
-        m.slab(xx,yy,6+noise(i*61)*42,.26+noise(i*3)*.65,.24,["77a2ac","6796a1","52818e"][i%3],.24);
-      }
-      m.slab(x-3,y+99,w+6,63,1.6,"596970");
-      m.slab(x+1,y+101,w-2,46,1.69,"8c736c");
-      for(let i=0;i<Math.floor(w/4);i++)m.slab(x+2+i*4,y+102,3.4,44,1.75,i%3?"a68b7c":"b29482");
-      m.box(x,y+146,1.62,w,1.15,1.85,"a2a3a5");
-      for(let i=0;i<26;i++)m.box(x+i*(w-1)/25,y+146,3.25,1.2,1.15,9,"606873");
-      for(const z of [6.8,11.75])m.box(x,y+146,z,w,1.25,1.2,"737f88");
-      m.signs.push({x:x+w/2,y:y+135,z:13,w:47,h:6.5,text:"Promenade",look:"north",style:"park",accent:d.color});
-    }
-  }
-  for(let i=0;i<42;i++){
-    const side=i%4, u=Math.floor(i/4), ext=62+noise(i*6)*115;
-    const x=side<2?-35+u*125:side===2?-86:W+65, y=side===0?-95:side===1?H+218:-12+u*85;
-    const cx=x-25-noise(i*9)*30,cy=y-12-noise(i*7)*22,ww=31+noise(i*2)*52,hh=23+noise(i*3)*32;
-    const color=["697488","758092","807b91","788496","666e83"][i%5];
-    m.box(cx,cy,0,ww,hh,ext,color);
-    m.box(cx-1,cy-1,ext-2,ww+2,hh+2,2.8,"94919e");
-    if(i%3===0)m.box(cx+ww*.46,cy+hh*.44,ext,2.5,2.5,13,"aaa1a8");
-    for(let r=9;r<ext-4;r+=13)for(let j=7;j<ww-7;j+=11){
-      if(noise(i+j*r)<.45)continue;
-      m.box(cx+j,side===0?cy+hh+.02:cy-.3,r,5,.3,4,i%3===0?"a3908e":"9b9baa",.27);
-    }
-  }
-  return m;
+function hands(sx,F,a,t,st){
+  const skin=SKINS[hash(a.id)%SKINS.length], k=st==="working"?t%2:0;
+  ctx.fillStyle=OUT; ctx.fillRect(sx-5.2,F-7.2-k,3.4,2.4); ctx.fillRect(sx+1.8,F-7.2-(1-k)*(st==="working"?1:0),3.4,2.4);
+  ctx.fillStyle=skin; ctx.fillRect(sx-4.8,F-6.8-k,2.6,1.6); ctx.fillRect(sx+2.2,F-6.8-(1-k)*(st==="working"?1:0),2.6,1.6);
 }
-function chair(m,x,y,seat="8a6158",angle=0,z=.07){
-  const dir=angle===0?1:-1;
-  for(const a of [-2.4,2.4])for(const b of [-2.2,2.2])m.box(x+a-.48,y+b-.48,z,.96,.96,5.5,"545362");
-  m.box(x-3.3,y-3,z+5.25,6.6,6,1.26,seat);
-  m.box(x-3.1,y+dir*2.35-.48,z+5.54,6.2,.96,6.3,seat);
+function desk(cx,cy,a,st,w=2.2){
+  box(cx,cy+1,w,1,7,0,{top:"#fbfbfd",left:"#dcdde6",right:"#c4c5d1"});
+  box(cx+.25,cy+1.15,.9,.18,6,7,{top:"#3a3f4d",left:"#2a2e3a",right:"#1f222b"});
+  const [lx,ly]=iso(cx+.7,cy+1.33,10.5);
+  const glow=a&&st!=="paused"&&st!=="missing"?(a.outil==="boss"?"#9fd0ff":TOOLS[a.outil].color):"#59606f";
+  rect(lx-1.2,ly-1.2,2.4,2.4,glow);
+  const [mx,my]=iso(cx+w-.45,cy+1.4,7); rect(mx-1.5,my-3.4,3,3.4,OUT); rect(mx-1,my-3,2,2.8,"#ffffff");
 }
-function cup(m,x,y,z,color="f1dfca"){
-  m.tube(x,y,z,1.6,1.6,1.6,1.6,.26,"d6bdab",10);
-  m.tube(x,y,z+.25,.82,.82,1,1,1.48,color,8);
-  m.tube(x,y,z+1.68,.7,.7,.7,.7,.09,"6b483b",8);
-  m.box(x+.65,y-.23,z+.66,.74,.5,.75,color);
+function plant(x,y,s=1){
+  box(x,y,.7,.7,4,0,{top:"#7b4a2b",left:"#a86b3f",right:"#8a5530"});
+  const [sx,sy]=iso(x+.35,y+.35,4);
+  ctx.fillStyle=OUT; ctx.beginPath(); ctx.arc(sx,sy-6*s,6.2*s,0,7); ctx.fill();
+  ctx.fillStyle="#3f9a52"; ctx.beginPath(); ctx.arc(sx,sy-6*s,5.4*s,0,7); ctx.fill();
+  ctx.fillStyle="#5cc06a"; ctx.beginPath(); ctx.arc(sx-1.5*s,sy-7.5*s,3*s,0,7); ctx.fill();
 }
-function hangingLight(m,x,y,z,style="gold"){
-  const color=style==="green"?"476460":"9b6b57";
-  m.tube(x,y,z,.22,.22,.22,.22,31-z,"61555e",6);
-  m.tube(x,y,z-4,3.5,3.5,1.25,1.25,4,color,10);
-  m.tube(x,y,z-4.1,2.6,2.6,2.6,2.6,.22,"ffe7a9",12,.94);
-}
-function shellInterior(m,room){
-  const {x,y,w,h,front,door,cafe}=room;
-  const wall=cafe?"c19782":"b7bbc7", base=cafe?"654e59":"536177";
-  m.box(x,y,0,w,2,32,wall);
-  m.box(x,front-2,0,w,2,32,wall);
-  for(const u of [x,x+w-2])m.box(u,y,0,2,h,32,wall);
-  m.box(x,y,31,w,h,2,cafe?"d0a990":"aeb5c0");
-  m.slab(x+1,y+1,w-2,h-2,0,cafe?"74574e":"666e81");
-  for(const yy of [y+2,front-2.3])m.box(x+2,yy,.02,w-4,.3,2.35,base);
-  for(const xx of [x+2,x+w-2.3])m.box(xx,y+2,.02,.3,h-4,2.35,base);
-  if(cafe){
-    for(let i=0;i<8;i++)m.box(x+2,y+2+i*15,29.3,w-4,1.6,2.05,"744b49");
-    tileField(m,x+2,y+2,w-4,h-4,.045,12,2.9,["986a58","a6735a","a47761","b27c5e","95715f"],6);
-    for(const yy of [y+2,front-2.45])m.box(x+2,yy,2.32,w-4,.42,7,"85605f");
-    for(const xx of [x+2,x+w-2.45])m.box(xx,y+2,2.32,.42,h-4,7,"85605f");
-  }else{
-    tileField(m,x+2,y+2,w-4,h-4,.045,8,8,["7e899e","748198","818ca0","8691a3"],7);
-    m.slab(door-9,y+8,18,h-11,.07,"657a92");
-    for(const u of [door-10,door+8.8])m.slab(u,y+8,1.2,h-11,.076,"8095aa");
-  }
-  doorFront(m,room,19,true);
-  m.signs.push({x:door,y:front-2.78,z:24.1,w:19,h:4.7,text:"SORTIE",look:"north",style:"exit",accent:"#a7e4c1"});
-  for(const u of [x+26,x+w-26]){
-    m.box(u-8,front-2.72,13,16,.66,11,cafe?"795d54":"5a6475");
-    m.box(u-7.35,front-2.91,13.6,14.7,.35,9.8,cafe?"b69880":"8a9eb0",.26);
-    for(let r=0;r<5;r++)m.box(u-7.25,front-3.05,13.7+r*1.9,14.5,.22,.37,cafe?"c0a184":"b0bec9");
-  }
-}
-function cafeTable(m,room,x,y,i){
-  m.oval(x+1.3,y+1.6,.077,7.5,7.5,"896253");
-  m.tube(x,y,.07,4,4,3.7,3.7,1.25,"514b58",9);
-  m.tube(x,y,1.25,.78,.78,.76,.76,9.9,"4a4650",8);
-  m.tube(x,y,10.8,6.1,6.1,6.7,6.7,1.42,"ddad7c",14);
-  m.tube(x,y,12.17,6.4,6.4,6.4,6.4,.15,"e3b485",14);
-  chair(m,x,y+9.4,"a77063");chair(m,x,y-9.4,"a77063",1);
-  cup(m,x-1.6,y,12.32);
-  if(i%2===0)cup(m,x+2.6,y-2,12.32,"d3907f");
-  m.box(x+1,y+.9,12.32,2.2,2.8,.14,i%2?"b18777":"e2c6aa");
-  room.obstacles.push({x:x-5.6,y:y-5.6,w:11.2,h:11.2});
-  hangingLight(m,x,y,26,i%2?"green":"gold");
-}
-function furnishCafe(m,room){
-  const {x,y,w,front,door}=room;
-  const counter={x:door-42,y:y+22,w:84,h:12};
-  m.box(counter.x,counter.y,.07,counter.w,counter.h,12.5,"476a68");
-  m.box(counter.x-.65,counter.y-.65,12.46,counter.w+1.3,counter.h+1.25,1.4,"dcc1a1");
-  m.box(counter.x,counter.y+12.02,.08,counter.w,.48,1.5,"b79370");
-  for(let i=0;i<42;i++)m.box(counter.x+i*2+.35,counter.y+12.08,1.63,.65,.38,10.75,"61807a");
-  room.obstacles.push(counter,{x:door-47,y:y+2,w:94,h:7});
-  m.box(door-47,y+2,.04,94,7,10.3,"875e51");
-  m.box(door-48,y+2,10.32,96,7.8,1.15,"bb896c");
-  for(const [i,u] of [door-28,door+24].entries()){
-    m.box(u,y+24,13.88,14,7,7.5,"4d5059");m.box(u+.5,y+24.35,20.9,13,6.3,1,"a6abb0");
-    m.box(u+.5,y+31,14,13,1,3.9,"82878f");
-    for(let j=0;j<3;j++){
-      m.box(u+3+j*3.7,y+31.75,17.5,2.1,1.75,.65,"d1b695");
-      cup(m,u+2.7+j*3.8,y+26,21.92);
-    }
-    if(i===1){
-      m.box(u-9,y+27,13.88,6,4.1,1,"514d54");
-      m.box(u-8.8,y+26,14.9,5.6,1,3.2,"656973");m.box(u-8.2,y+25.95,15.25,4.3,.16,2.2,"a6bec0",.45);
-    }
-  }
-  m.box(door-7,y+24,13.88,14,7,3.81,"a59a98");
-  m.box(door-6.65,y+24.55,14.1,13.3,6.2,3.3,"c2a596");
-  for(let i=0;i<5;i++)m.tube(door-5+i*2.45,y+28.6,17.7,.94,.85,.85,.72,.44,"bc925f",7);
-  for(const u of [door-43,door+37]){
-    for(const z of [17.5,24])m.box(u,y+2.3,z,16,4.8,1.15,"986a57");
-    for(let i=0;i<5;i++){
-      cup(m,u+1.8+i*2.8,y+4.8,18.65,"d8b7a5");
-      m.tube(u+1.8+i*2.8,y+4.9,25.15,.85,.85,.88,.88,2.4,["d4ab85","9b7369","8b9b8a"][i%3],8);
-    }
-  }
-  m.signs.push({x:door,y:y+2.46,z:23.1,w:39,h:12,text:"MENU",look:"south",style:"menu",accent:"#f1c48c"});
-  for(const [i,seat] of cafeSeats(room).entries())cafeTable(m,room,seat.x,seat.y,i);
-  for(const off of [11,w-11]){
-    plant(m,x+off,front-12,.075,off);
-    plant(m,x+off,y+16,.075,off+11);
-  }
-  for(const u of [door-32,door,door+33])hangingLight(m,u,y+42,27);
-  for(const u of [x+14,x+w-20])m.box(u,y+37,.055,6,10,8,"977d77");
-}
-function cafeSeats(room){
-  const {x,y,w}=room;
-  return [[x+29,y+55],[x+61,y+66],[x+30,y+94],[x+65,y+99],
-    [x+w-31,y+55],[x+w-61,y+66],[x+w-30,y+94],[x+w-65,y+99]].map(([x,y])=>({x,y}));
-}
-function workDesk(m,room,x,y,i){
-  const dx=x-9,dy=y-12;
-  m.box(dx,dy,11.4,18,8,1.25,"b09280");
-  m.box(dx+.25,dy+.25,.05,1.25,7.4,11.4,"626878");m.box(dx+16.5,dy+.25,.05,1.25,7.4,11.4,"626878");
-  m.box(dx+1.5,dy+.65,9.5,15,1,2.15,"827979");
-  m.box(x-5,dy+1,12.65,7,2.5,.6,"6c7580");
-  m.box(x-3,dy+1.75,13.25,1,1,2.1,"737784");
-  m.box(x-6,dy+.75,15.1,10,1.2,5.8,"474b5d");
-  m.box(x-5.55,dy+1.96,15.52,9.1,.2,4.91,"739aaa",.57);
-  for(let j=0;j<3;j++)m.box(x-4.75,dy+2.165,16.3+j*1.2,3+j*1.24,.055,.34,i%2?"a5bcbc":"c7c9a4",.55);
-  m.box(x-4,dy+5.15,12.68,6.9,1.6,.28,"656777");
-  m.box(x+4,dy+3,12.66,3.6,3.2,.23,"d0c3b9");
-  if(i%3===0)cup(m,x+5,dy+5.8,12.91,"bbc3cd");
-  chair(m,x,y+2,"687e94");
-  room.obstacles.push({x:dx,y:dy,w:18,h:8});
-}
-function furnishOffice(m,room){
-  const {x,y,w,door,d}=room;
-  for(let i=0;i<21;i++){
-    const p=homeOf(d,i);
-    workDesk(m,room,p.x,p.y,i);
-  }
-  for(const off of [9,w-9]){
-    plant(m,x+off,y+9,.075,off);plant(m,x+off,room.front-13,.075,off+34);
-  }
-  for(const xSide of [x+16,x+w-66]){
-    m.box(xSide,y+2.2,.055,50,5.8,15.6,"827f8b");
-    for(let i=1;i<5;i++)m.box(xSide+i*10,y+8.02,.5,.44,.28,14.4,"676b7c");
-    for(let i=0;i<5;i++)m.box(xSide+i*10+7.1,y+8.25,8.35,1.5,.32,.54,"c0b9a7");
-    room.obstacles.push({x:xSide,y:y+2,w:50,h:6});
-  }
-  const u=door-19;
-  m.box(u,y+2.06,12,38,.78,11,"717e97");
-  m.signs.push({x:door,y:y+2.86,z:17.5,w:35,h:9.5,text:d.label,look:"south",style:"office",accent:d.color});
-  for(const off of [39,80,w-80,w-39])for(const yy of [y+34,y+72,y+106]){
-    m.box(x+off-10,yy-2,30.52,20,4,.65,"8d98a9");
-    m.box(x+off-9.2,yy-1.3,30.3,18.4,2.6,.25,"f0e2d5",.84);
-  }
-}
-function buildInside(room){
-  const m=terrainMesh();
-  shellInterior(m,room);
-  if(room.cafe)furnishCafe(m,room);
-  else furnishOffice(m,room);
-  return m;
-}
-function signArt(sign){
-  const c=document.createElement("canvas");
-  c.width=384;c.height=Math.round(384*sign.h/sign.w);
-  const g=c.getContext("2d"), w=c.width,h=c.height;
-  const backgrounds={cafe:"#3d4d47",office:"#3b485b",park:"#3c5a51",exit:"#315448",menu:"#46413f"};
-  g.fillStyle=backgrounds[sign.style];g.fillRect(0,0,w,h);
-  g.lineWidth=4;g.strokeStyle=sign.style==="cafe"?"#dcb88a":sign.accent;
-  g.strokeRect(4,4,w-8,h-8);
-  g.fillStyle=sign.style==="cafe"?"#ffdfb4":"#f5e8d4";
-  g.textAlign="center";g.textBaseline="middle";
-  if(sign.style==="menu"){
-    g.font="700 23px Georgia, serif";g.fillText("CAFÉ DU QG",w/2,24);
-    g.strokeStyle="#b59e85";g.lineWidth=1;g.beginPath();g.moveTo(32,40);g.lineTo(w-32,40);g.stroke();
-    g.font="18px Georgia, serif";g.textAlign="left";
-    for(const [i,name] of ["Espresso","Cappuccino","Viennoiseries"].entries())g.fillText(name,37,57+i*20);
-    g.textAlign="right";
-    for(const [i,price] of ["2 €","4 €","3 €"].entries())g.fillText(price,w-37,57+i*20);
-  }else{
-    const size=Math.round(Math.min(h*.59,w/(sign.text.length*.65+1)));
-    g.font="700 "+size+"px "+(sign.style==="cafe"?"Georgia, serif":"system-ui, sans-serif");
-    g.fillText(sign.style==="exit"?sign.text:sign.text.toUpperCase(),w/2,h/2+1,w-18);
-  }
-  return c;
-}
-function personMesh(entity,shift){
-  const m=terrainMesh(),a=entity.agent,seed=entity.seed,coat=glyph(a);
-  const skin=skins[seed%skins.length],hair=hairs[(seed>>>3)%hairs.length],pants="#313649";
-  m.oval(1.2,-.8,.035,6.1,3.8,"55535c");
-  for(const s of [-1,1]){
-    const legY=s*shift;
-    m.box(s*2.35-1.6,legY-1,.16,3.2,4.35,1.9,"d5c9c3");
-    m.box(s*2.35-1.28,legY-1.4,1.9,2.56,2.75,6.15,pants);
-    m.tube(s*5.45,-legY*.48,9.7,1.15,1.1,1.3,1.2,1.85,skin,8);
-    m.tube(s*5.1,-legY*.26,11.35,1.6,1.5,1.75,1.6,5.55,coat,8);
-  }
-  m.tube(0,0,7.85,3.75,2.3,4.2,2.7,10.15,coat,10);
-  m.tube(0,0,17.92,1.56,1.45,1.37,1.35,1.85,skin,9);
-  m.tube(0,0,19.5,2.8,2.24,4.35,3.1,2.15,skin,10);
-  m.tube(0,0,21.64,4.35,3.1,4.3,3.15,3.2,skin,10);
-  m.tube(0,0,24.78,4.35,3.18,3.15,2.75,2.56,hair,10);
-  const part=seed%2===0?-1:1;
-  m.box(part*2.15-1.35,2.22,23.55,2.7,.77,1.8,hair);
-  for(const s of [-1,1]){
-    m.tube(s*4.29,-.04,21.35,.55,.72,.48,.65,1.95,skin,7);
-    m.box(s*1.35-.27,2.84,22.58,.54,.24,.63,"292439");
-  }
-  m.box(-.33,2.98,21.32,.66,.28,.62,skin);
-  m.box(-.53,2.76,20.84,1.06,.22,.21,"8e5e59");
-  m.box(-.17,2.58,10.5,.34,.15,6.4,"e1d3bf");
-  m.box(1.42,2.37,14.95,1.2,.35,.85,STATUS[entity.status][1],.43);
-  return m;
-}
-function createRenderer(canvas){
-  const gl=canvas.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:false});
-  if(!gl)return null;
-  const projectSource=[
-    "uniform vec3 uEye; uniform vec2 uTurn, uPitch; uniform vec4 uLens;",
-    "vec4 project(vec3 p) {",
-    "  vec3 v=p-uEye;",
-    "  float a=dot(v.xy,uTurn), b=dot(v.xy,vec2(-uTurn.y,uTurn.x));",
-    "  float z=a*uPitch.x+v.z*uPitch.y, y=v.z*uPitch.x-a*uPitch.y;",
-    "  return vec4(b*uLens.x,y*uLens.y,z*uLens.z+uLens.w,z);",
-    "}"
-  ].join("\n");
-  const fogSource=[
-    "uniform vec3 uFog; uniform float uAmbient, uDistance;",
-    "vec3 lit(vec3 color, float emission){",
-    "  return color*mix(uAmbient,1.08,emission);",
-    "}",
-    "vec3 fog(vec3 color){",
-    "  float d=1.0/gl_FragCoord.w;",
-    "  return mix(color,uFog,smoothstep(80.0, uDistance, d)*0.92);",
-    "}"
-  ].join("\n");
-  function program(vertex,fragment,attributes){
-    const p=gl.createProgram();
-    const shaders=[vertex,fragment].map((source,i)=>{
-      const s=gl.createShader(i===0?gl.VERTEX_SHADER:gl.FRAGMENT_SHADER);
-      gl.shaderSource(s,source);gl.compileShader(s);
-      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
-      gl.attachShader(p,s);return s;
-    });
-    gl.linkProgram(p);
-    for(const s of shaders)gl.deleteShader(s);
-    if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
-    const attrib=Object.fromEntries(attributes.map(name=>[name,gl.getAttribLocation(p,name)]));
-    const uniform=Object.fromEntries(["uEye","uTurn","uPitch","uLens","uFog","uAmbient","uDistance","uImage","uGlow","uModel","uRotate"].map(name=>[name,gl.getUniformLocation(p,name)]));
-    return {p,attrib,uniform};
-  }
-  const geo=program(
-    projectSource+"\nuniform vec3 uModel; uniform vec2 uRotate; attribute vec3 aPos,aColor; attribute float aGlow; varying vec4 vColor; void main(){vColor=vec4(aColor,aGlow);vec2 p=vec2(dot(aPos.xy,vec2(uRotate.x,-uRotate.y)),dot(aPos.xy,vec2(uRotate.y,uRotate.x)));gl_Position=project(vec3(p,aPos.z)+uModel);}",
-    "precision mediump float;\n"+fogSource+"\nvarying vec4 vColor; void main(){gl_FragColor=vec4(fog(lit(vColor.rgb,vColor.a)),1.0);}",
-    ["aPos","aColor","aGlow"]);
-  const image=program(
-    projectSource+"\nattribute vec3 aPos; attribute vec2 aUV; varying vec2 vUV; void main(){vUV=aUV;gl_Position=project(aPos);}",
-    "precision mediump float;\n"+fogSource+"\nuniform sampler2D uImage; uniform float uGlow; varying vec2 vUV; void main(){vec4 c=texture2D(uImage,vUV); if(c.a < 0.53) discard; gl_FragColor=vec4(fog(lit(c.rgb,uGlow)),1.0);}",
-    ["aPos","aUV"]);
-  gl.enable(gl.DEPTH_TEST);
-  gl.clearColor(0,0,0,0);
-  const buffer=gl.createBuffer(), vertices=new Float32Array(30), scenes=new Map(), people=new Map();
-  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,vertices.byteLength,gl.DYNAMIC_DRAW);
-  function texture(c){
-    const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
-    return t;
-  }
-  function world(room){
-    if(!scenes.has(room)){
-      const mesh=room?buildInside(room):buildOutside();
-      const meshBuffer=gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER,meshBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh.data),gl.STATIC_DRAW);
-      const signs=mesh.signs.map(s=>({...s,texture:texture(signArt(s))}));
-      scenes.set(room,{meshBuffer,count:mesh.data.length/7,signs});
-    }
-    return scenes.get(room);
-  }
-  function actor(e){
-    const id=e.agent.id;
-    let art=people.get(id);
-    if(art?.status===e.status&&art?.outil===e.agent.outil)return art.frames;
-    if(art)for(const f of art.frames)gl.deleteBuffer(f.meshBuffer);
-    const frames=[0,1.85,-1.85].map(shift=>{
-      const mesh=personMesh(e,shift),meshBuffer=gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER,meshBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh.data),gl.STATIC_DRAW);
-      return {meshBuffer,count:mesh.data.length/7};
-    });
-    people.set(id,{status:e.status,outil:e.agent.outil,frames});
-    return frames;
-  }
-  function use(shader,camera,room){
-    const {p,uniform:u}=shader, air=night?[.21,.25,.36]:[.67,.66,.72];
-    gl.useProgram(p);
-    gl.uniform3f(u.uEye,player.x,player.y,EYE);
-    gl.uniform2f(u.uTurn,camera.cos,camera.sin);
-    gl.uniform2f(u.uPitch,camera.cp,camera.sp);
-    gl.uniform4f(u.uLens,camera.factor,camera.factor*camera.aspect,(FAR+NEAR)/(FAR-NEAR),-2*FAR*NEAR/(FAR-NEAR));
-    gl.uniform3fv(u.uFog,room?[.49,.43,.48]:air);
-    gl.uniform1f(u.uAmbient,room?1.01:night?.69:1.04);
-    gl.uniform1f(u.uDistance,room?820:810);
-  }
-  function setup(shader,attributes,stride){
-    for(const [name,n,offset] of attributes){
-      const a=shader.attrib[name];gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,n,gl.FLOAT,false,stride,offset);
-    }
-  }
-  function quad(t,x,y,bottom,w,h,dx,dy){
-    const a=x-dx*w/2,b=y-dy*w/2,c=x+dx*w/2,d=y+dy*w/2,top=bottom+h;
-    vertices.set([a,b,bottom,0,1,c,d,bottom,1,1,a,b,top,0,0,a,b,top,0,0,c,d,bottom,1,1,c,d,top,1,0]);
-    gl.bufferSubData(gl.ARRAY_BUFFER,0,vertices);
-    gl.bindTexture(gl.TEXTURE_2D,t);gl.drawArrays(gl.TRIANGLES,0,6);
-  }
-  function draw(camera,room,visible,now){
-    const scene=world(room);
-    gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    use(geo,camera,room);
-    const meshAttrib=[["aPos",3,0],["aColor",3,12],["aGlow",1,24]];
-    gl.uniform3f(geo.uniform.uModel,0,0,0);gl.uniform2f(geo.uniform.uRotate,1,0);
-    gl.bindBuffer(gl.ARRAY_BUFFER,scene.meshBuffer);setup(geo,meshAttrib,28);
-    gl.drawArrays(gl.TRIANGLES,0,scene.count);
-    for(const {entity:e} of visible){
-      const frames=actor(e),moving=e.walking&&!OS_REDUCED.matches&&e.path[0];
-      const index=moving?1+Math.floor(now/150+e.seed)%2:0;
-      const p=moving||player, angle=Math.atan2(p.y-e.pos.y,p.x-e.pos.x)-Math.PI/2;
-      const base=room ? .055 : districtAt(e.pos.x,e.pos.y) ? 1.4 : .17;
-      gl.uniform3f(geo.uniform.uModel,e.pos.x,e.pos.y,base);
-      gl.uniform2f(geo.uniform.uRotate,Math.cos(angle),Math.sin(angle));
-      gl.bindBuffer(gl.ARRAY_BUFFER,frames[index].meshBuffer);setup(geo,meshAttrib,28);
-      gl.drawArrays(gl.TRIANGLES,0,frames[index].count);
-    }
-    for(const a of Object.values(geo.attrib))gl.disableVertexAttribArray(a);
-    use(image,camera,room);
-    gl.activeTexture(gl.TEXTURE0);gl.uniform1i(image.uniform.uImage,0);
-    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);setup(image,[["aPos",3,0],["aUV",2,12]],20);
-    gl.uniform1f(image.uniform.uGlow,.65);
-    for(const s of scene.signs)quad(s.texture,s.x,s.y,s.z-s.h/2,s.w,s.h,s.look==="south"?1:-1,0);
-    for(const a of Object.values(image.attrib))gl.disableVertexAttribArray(a);
-  }
-  return {draw,world};
-}
-function obscured(a,b,rects,pad=0){
-  const dx=b.x-a.x,dy=b.y-a.y;
-  return rects.some(r=>{
-    let t0=0,t1=.98;
-    for(const [v,s,lo,hi] of [[dx,a.x,r.x-pad,r.x+r.w+pad],[dy,a.y,r.y-pad,r.y+r.h+pad]]){
-      if(Math.abs(v)<.0001){if(s<lo||s>hi)return false;continue;}
-      const t=(lo-s)/v,u=(hi-s)/v;
-      t0=Math.max(t0,Math.min(t,u));t1=Math.min(t1,Math.max(t,u));
-      if(t0>t1)return false;
-    }
-    return true;
+function pine(x,y,s=1){
+  const [sx,sy]=iso(x,y);
+  rect(sx-1.6,sy-6*s,3.2,6*s,"#6b4428");
+  [[0,22,11],[7,18,9],[13,13,6.5]].forEach(([dy,hh,ww])=>{
+    ctx.beginPath(); ctx.moveTo(sx,sy-(dy+hh)*s); ctx.lineTo(sx+ww*s,sy-(dy+4)*s); ctx.lineTo(sx-ww*s,sy-(dy+4)*s); ctx.closePath();
+    ctx.fillStyle="#2f7d46"; ctx.fill(); ctx.strokeStyle=OUT; ctx.lineWidth=.6; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sx,sy-(dy+hh)*s); ctx.lineTo(sx-ww*s,sy-(dy+4)*s); ctx.lineTo(sx-ww*.2*s,sy-(dy+4)*s); ctx.closePath();
+    ctx.fillStyle="#3f9a58"; ctx.fill();
   });
 }
-function canStand(x,y){
-  if(activeRoom){
-    const r=activeRoom;
-    return x>r.x+4&&x<r.x+r.w-4&&y>r.y+4&&y<r.front-4&&
-      !r.obstacles.some(b=>hasArea(b,x,y,1.55));
-  }
-  return x>6&&y>6&&x<W-6&&y<H-6&&
-    ![...ROOMS.values(),...outsideObstacles].some(b=>hasArea(b,x,y,3));
-}
-function movePlayer(dt){
-  const turn=Number(keys.has("arrowright"))-Number(keys.has("arrowleft"));
-  player.angle=(player.angle+turn*1.95*dt)%PI2;
-  const forward=Number(keys.has("w")||keys.has("z")||keys.has("arrowup"))-Number(keys.has("s")||keys.has("arrowdown"));
-  const strafe=Number(keys.has("d"))-Number(keys.has("a")||keys.has("q"));
-  if(!forward&&!strafe)return;
-  const speed=(activeRoom?58:91)*dt/Math.hypot(forward,strafe);
-  const x=player.x+(Math.cos(player.angle)*forward-Math.sin(player.angle)*strafe)*speed;
-  const y=player.y+(Math.sin(player.angle)*forward+Math.cos(player.angle)*strafe)*speed;
-  if(canStand(x,player.y))player.x=x;
-  if(canStand(player.x,y))player.y=y;
-}
-function showTransition(){
-  if(!OS_REDUCED.matches)by("viewportFlash").animate([{opacity:1},{opacity:0}],{duration:270,easing:"ease-out"});
-}
-function useInteraction(){
-  const target=nearInteraction;
-  if(!target||!by("dialogue").hidden||!by("sheet").hidden)return;
-  if(target.agent){openDialogue(target.agent.id,street);return;}
-  const entering=activeRoom!==target.room;
-  activeRoom=entering?target.room:null;
-  if(activeRoom)renderer.world(activeRoom);
-  player.x=target.room.door;player.y=target.room.front+(entering?-10:11);
-  player.angle=entering?-Math.PI/2:Math.PI/2;
-  pitch=-.07;keys.clear();nearInteraction=null;hoverSpots=[];
-  by("walk").classList.toggle("indoors",entering);
-  districtLabel.textContent=districtName();interact.hidden=true;
-  showTransition();street.focus({preventScroll:true});
-}
-function closestDoor(camera){
-  const candidates=activeRoom?[activeRoom]:ROOMS.values();
-  for(const room of candidates){
-    const p={x:room.door,y:room.front+(activeRoom?-2:1)};
-    const dist=distance(p,player), forward=(p.x-player.x)*camera.cos+(p.y-player.y)*camera.sin;
-    if(dist<24&&forward>dist*.38&&(activeRoom||player.y>room.front+2))return room;
-  }
-  return null;
-}
-const districtAt=(x,y)=>DISTRICTS.find(d=>hasArea(d,x,y));
-function districtName(){
-  if(activeRoom)return activeRoom.cafe?"Café-restaurant · Intérieur":activeRoom.d.label+" · Bureaux";
-  let best=null, nearest=Infinity;
-  for(const d of DISTRICTS){
-    const gap=Math.hypot(player.x-clamp(player.x,d.x,d.x+d.w),player.y-clamp(player.y,d.y,d.y+d.h));
-    if(gap<nearest){nearest=gap;best=d;}
-  }
-  return nearest<24?best.label:"Dans la ville";
-}
-function streetFrame(now){
-  const g=streetCtx,w=street.width,h=street.height;
-  if(!w||!h||!renderer)return;
-  const camera={cos:Math.cos(player.angle),sin:Math.sin(player.angle),cp:Math.cos(pitch),sp:Math.sin(pitch),
-    factor:clamp(1.92*h/w,.66,1.58),aspect:w/h};
-  const focal=w*camera.factor/2;
-  const project=(x,y,z)=>{
-    const dx=x-player.x,dy=y-player.y,up=z-EYE,along=dx*camera.cos+dy*camera.sin;
-    const depth=along*camera.cp+up*camera.sp;
-    if(depth<NEAR||depth>FAR)return null;
-    return {x:w/2+focal*(-dx*camera.sin+dy*camera.cos)/depth,
-      y:h/2-focal*(up*camera.cp-along*camera.sp)/depth,depth};
-  };
-  const corpus=[];
-  for(const e of entities.values()){
-    if(e.agent.id===RYAN.id||roomAt(e.pos.x,e.pos.y)!==activeRoom)continue;
-    const p=project(e.pos.x,e.pos.y,21);
-    if(p&&p.depth<430&&p.x>-100&&p.x<w+100)corpus.push({...p,entity:e});
-  }
-  renderer.draw(camera,activeRoom,corpus,now);
-  g.clearRect(0,0,w,h);
-  const blocked=activeRoom?[]:[...ROOMS.values()];
-  const labels=[], seenBodies=[];
-  hoverSpots=[];let closest=null,score=Infinity;
-  corpus.sort((a,b)=>a.depth-b.depth);
-  for(const {x,depth,entity:e} of corpus){
-    if(depth>175||x<0||x>w||obscured(player,e.pos,blocked))continue;
-    const base=project(e.pos.x,e.pos.y,activeRoom?0:1.4);
-    const head=project(e.pos.x,e.pos.y,activeRoom?27.7:29);
-    if(!head||!base)continue;
-    const bodyWidth=clamp(focal/depth*6.4,8,w/2);
-    const covered=seenBodies.some(r=>Math.abs(head.x-r.x)<r.width&&head.y-9>r.top&&head.y-9<r.bottom);
-    seenBodies.push({x:head.x,top:head.y,width:bodyWidth,bottom:base.y});
-    const dist=distance(player,e.pos), gap=Math.abs(x-w/2), center=gap/w;
-    if(dist<46&&center<.21&&dist+center*69<score){score=dist+center*69;closest=e;}
-    if(dist<64)hoverSpots.push({x,y:base.y,width:Math.min(bodyWidth,90),height:base.y-head.y,id:e.agent.id});
-    if(covered||(depth>100&&center>.18))continue;
-    if(head.y<11||head.y>h-21)continue;
-    const size=clamp(w/87,9,13);
-    g.font="600 "+size+"px system-ui, sans-serif";g.textBaseline="middle";
-    const tw=g.measureText(e.agent.nom).width, left=head.x-tw/2-7,top=head.y-18;
-    if(labels.some(r=>left<r.right+4&&left+tw+14>r.left-4&&top<r.bottom+2&&top+17>r.top-2))continue;
-    labels.push({left,right:left+tw+14,top,bottom:top+17});
-    round(g,left,top,tw+14,17,5,"#1b2435ed","#675f718a");
-    ellipse(g,left+5.6,top+8.5,1.6,1.6,STATUS[e.status][1]);
-    g.fillStyle="#fff5e9";g.textAlign="center";g.fillText(e.agent.nom,head.x+2,top+8.5);
-  }
-  const door=closestDoor(camera);
-  nearInteraction=door?{room:door}:closest?{agent:closest.agent}:null;
-  interact.hidden=!nearInteraction||!by("dialogue").hidden||!by("sheet").hidden;
-  const next=door?(activeRoom?"Sortir dans la rue":door.cafe?"Entrer dans le café":"Entrer dans les bureaux"):closest?"Parler à "+closest.agent.nom:"";
-  if(interact.firstChild.nodeValue!==next+" ")interact.firstChild.nodeValue=next+" ";
-}
-function setView(walk){
-  if(walk&&!renderer&&!unavailable){
-    try{renderer=createRenderer(worldCanvas);}
-    catch(error){console.error("QG 3D",error);}
-    unavailable=!renderer;
-  }
-  if(walk&&unavailable){
-    by("mapHelp").textContent="La vue 3D est indisponible sur cet appareil. Sélectionne un agent sur la carte pour lui parler.";
-    walk=false;
-  }
-  firstPerson=walk;keys.clear();closeDialogue(false);
-  by("mapScroll").hidden=walk;by("walk").hidden=!walk;by("mapHelp").hidden=walk;by("walkHelp").hidden=!walk;
-  by("mapView").setAttribute("aria-pressed",String(!walk));by("walkView").setAttribute("aria-pressed",String(walk));
-  districtLabel.textContent=walk?districtName():"Vue de la ville";
-  layout();
-  if(walk)street.focus({preventScroll:true});
-  else if(!unavailable){
-    const scroll=by("mapScroll"), map=by("map");
-    scroll.scrollLeft=player.x/W*map.clientWidth-scroll.clientWidth/2;
-  }
-}
-by("mapView").addEventListener("click",()=>setView(false));
-by("walkView").addEventListener("click",()=>setView(true));
-interact.addEventListener("click",useInteraction);
-const navKeys=new Set(["w","a","s","d","z","q","arrowup","arrowdown","arrowleft","arrowright"]);
-document.addEventListener("keydown",event=>{
-  if(!firstPerson||!by("dialogue").hidden||!by("sheet").hidden||event.target.closest?.("input,textarea,select,.finder")||event.metaKey||event.ctrlKey||event.altKey)return;
-  const key=event.key.toLowerCase();
-  if(navKeys.has(key)){event.preventDefault();keys.add(key);}
-  if(key==="e"&&nearInteraction&&!event.repeat){event.preventDefault();useInteraction();}
-});
-document.addEventListener("keyup",event=>keys.delete(event.key.toLowerCase()));
-window.addEventListener("blur",()=>keys.clear());
-for(const button of document.querySelectorAll("[data-key]")){
-  button.addEventListener("pointerdown",event=>{
-    event.preventDefault();button.setPointerCapture(event.pointerId);keys.add(button.dataset.key);
-  });
-  for(const type of ["pointerup","pointercancel","lostpointercapture"])button.addEventListener(type,()=>keys.delete(button.dataset.key));
-  button.addEventListener("click",event=>{
-    if(event.detail===0){keys.add(button.dataset.key);movePlayer(.20);keys.delete(button.dataset.key);}
-  });
-}
-street.addEventListener("pointerdown",event=>{
-  drag={id:event.pointerId,x:event.clientX,y:event.clientY,moved:false};street.setPointerCapture(event.pointerId);
-});
-street.addEventListener("pointermove",event=>{
-  if(drag?.id!==event.pointerId)return;
-  const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
-  if(Math.hypot(dx,dy)>1){
-    player.angle=(player.angle+dx*.006)%PI2;pitch=clamp(pitch-dy*.004,-.51,.39);
-    drag.x=event.clientX;drag.y=event.clientY;drag.moved=true;
-  }
-});
-street.addEventListener("pointerup",event=>{
-  if(drag?.id!==event.pointerId)return;
-  if(!drag.moved){
-    const box=street.getBoundingClientRect(),x=(event.clientX-box.left)*street.width/box.width,y=(event.clientY-box.top)*street.height/box.height;
-    const hit=hoverSpots.find(p=>Math.abs(p.x-x)<p.width&&y<p.y&&y>p.y-p.height);
-    if(hit)openDialogue(hit.id,street);
-  }
-  drag=null;
-});
-street.addEventListener("pointercancel",()=>{drag=null;});
-
-
-const IG_KEY="instagram-reference";
-const OLD_LIMIT=8*1024*1024, ZIP_LIMIT=240*1024*1024, ENTRY_LIMIT=16*1024*1024;
-const relationName=/^(followers(?:_\d+)?|following(?:_\d+)?)\.(html|json)$/i;
-const isoDate=/\b(20\d\d-\d\d-\d\d)\b/;
-const decode=new TextDecoder();
-function instagramName(raw){
-  const value=String(raw||"").trim().toLowerCase().replace(/^@/,"");
-  return /^[a-z0-9._]{1,30}$/.test(value)?value:"";
-}
-function nameFromUrl(href){
-  try{
-    const url=new URL(href);
-    if(url.protocol!=="https:"||!["instagram.com","www.instagram.com"].includes(url.hostname))return "";
-    const parts=url.pathname.split("/").filter(Boolean);
-    return instagramName(parts[0]==="_u"?parts[1]:parts.length===1?parts[0]:"");
-  }catch{return "";}
-}
-async function zipRelations(file){
-  if(file.size>ZIP_LIMIT)throw Error("Archive trop volumineuse. Exporte uniquement « Followers et suivi(e)s ».");
-  const start=Math.max(0,file.size-65557);
-  const tail=new DataView(await file.slice(start).arrayBuffer());
-  let end=tail.byteLength-22;
-  while(end>=0&&(tail.getUint32(end,true)!==0x06054b50||end+22+tail.getUint16(end+20,true)!==tail.byteLength))end--;
-  if(end<0||tail.getUint16(end+4,true)!==0||tail.getUint16(end+6,true)!==0)throw Error("Archive ZIP illisible ou fractionnée.");
-  const count=tail.getUint16(end+10,true), size=tail.getUint32(end+12,true),offset=tail.getUint32(end+16,true);
-  if(count>12000||size>12*1024*1024||offset+size>start+end)throw Error("Index ZIP invalide ou trop volumineux.");
-  const index=new DataView(await file.slice(offset,offset+size).arrayBuffer());
-  const entries=[];
-  for(let n=0,p=0;n<count;n++){
-    if(p+46>size||index.getUint32(p,true)!==0x02014b50)throw Error("Index ZIP incomplet.");
-    const flags=index.getUint16(p+8,true),method=index.getUint16(p+10,true);
-    const packed=index.getUint32(p+20,true),unpacked=index.getUint32(p+24,true);
-    const nameSize=index.getUint16(p+28,true),extra=index.getUint16(p+30,true),comment=index.getUint16(p+32,true);
-    const local=index.getUint32(p+42,true);
-    if(p+46+nameSize+extra+comment>size)throw Error("Entrée ZIP tronquée.");
-    const path=decode.decode(new Uint8Array(index.buffer,p+46,nameSize));
-    p+=46+nameSize+extra+comment;
-    const name=path.split("/").at(-1).toLowerCase();
-    if(!relationName.test(name))continue;
-    if(flags&1||![0,8].includes(method)||unpacked>ENTRY_LIMIT||packed>ENTRY_LIMIT||local+30>offset)throw Error("Un fichier Instagram du ZIP ne peut pas être lu.");
-    entries.push({name,dir:path.slice(0,path.length-name.length),method,packed,unpacked,local});
-  }
-  if(entries.length>40||entries.reduce((n,e)=>n+e.unpacked,0)>64*1024*1024)throw Error("L’export contient trop de données à analyser dans le navigateur.");
-  const files=[];
-  for(const entry of entries){
-    const header=new DataView(await file.slice(entry.local,entry.local+30).arrayBuffer());
-    if(header.getUint32(0,true)!==0x04034b50)throw Error("Fichier ZIP incomplet.");
-    const begin=entry.local+30+header.getUint16(26,true)+header.getUint16(28,true);
-    if(begin+entry.packed>offset)throw Error("Fichier ZIP tronqué.");
-    const blob=file.slice(begin,begin+entry.packed);
-    if(entry.method===0){
-      if(blob.size!==entry.unpacked)throw Error("Taille de fichier ZIP incohérente.");
-      files.push({...entry,text:await blob.text()});continue;
-    }
-    const chunks=[],reader=blob.stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader();
-    let got=0;
-    for(;;){
-      const {done,value}=await reader.read();
-      if(done)break;
-      got+=value.byteLength;
-      if(got>entry.unpacked){await reader.cancel();throw Error("Taille décompressée incohérente.");}
-      chunks.push(value);
-    }
-    if(got!==entry.unpacked)throw Error("Taille décompressée incohérente.");
-    files.push({...entry,text:await new Blob(chunks).text()});
-  }
-  return files;
-}
-function mergeEntry(map,name,time){
-  if(!name)return;
-  if(!map.has(name)||(!map.get(name)&&time))map.set(name,time||"");
-}
-function normalizedDate(s){
-  if(!s)return "";
-  const t=String(s).trim().replace(/\s+/g," ").toLowerCase();
-  const ms=typeof s==="number"?s*1000:Date.parse(t);
-  return Number.isFinite(ms)?String(ms):t;
-}
-function instagramEntries(source){
-  const rows=new Map();
-  if(source.name.endsWith(".json")){
-    const j=JSON.parse(source.text);
-    const entries=Array.isArray(j)?j:j.relationships_followers??j.relationships_following;
-    if(!Array.isArray(entries))throw Error("JSON Meta non reconnu.");
-    for(const entry of entries){
-      for(const row of entry.string_list_data||[]){
-        mergeEntry(rows,nameFromUrl(row.href)||instagramName(row.value)||instagramName(entry.title),normalizedDate(row.timestamp));
-      }
-    }
-  }else{
-    const template=document.createElement("template");template.innerHTML=source.text;
-    const anchors=[...template.content.querySelectorAll("a[href]")];
-    for(const a of anchors){
-      const name=nameFromUrl(a.getAttribute("href"));
-      const time=a.parentElement?.nextElementSibling?.textContent?.trim()||a.nextElementSibling?.textContent?.trim()||"";
-      mergeEntry(rows,name,normalizedDate(time));
-    }
-  }
-  if(!rows.size)throw Error("Aucun profil détecté dans "+source.name+". Vérifie le format et la période de l’export.");
-  return rows;
-}
-async function currentInstagram(selection){
-  let sources=[];
-  for(const file of selection){
-    if(file.name.toLowerCase().endsWith(".zip")){
-      if(selection.length>1)throw Error("Sélectionne un seul ZIP, ou les fichiers Meta déjà extraits.");
-      sources=await zipRelations(file);
-    }else{
-      const name=file.name.toLowerCase();
-      if(!relationName.test(name)||file.size>ENTRY_LIMIT)throw Error("Sélectionne followers_1.html et following.html, leurs équivalents JSON, ou le ZIP Meta.");
-      sources.push({name,dir:"",text:await file.text()});
-    }
-  }
-  if(new Set(sources.map(s=>s.dir)).size!==1)throw Error("Conserve les fichiers d’un seul compte et d’un seul export Meta.");
-  const followerFiles=sources.filter(x=>x.name.startsWith("followers"));
-  const followingFiles=sources.filter(x=>x.name.startsWith("following"));
-  if(!followerFiles.length||followingFiles.length!==1||new Set(sources.map(x=>x.name)).size!==sources.length||new Set(sources.map(x=>x.name.split(".").at(-1))).size!==1)throw Error("Il faut toutes les listes de followers et une seule liste d’abonnements, au même format.");
-  const part=f=>Number(f.name.match(/_(\d+)\./)?.[1]||1);
-  if(followerFiles.sort((a,b)=>part(a)-part(b)).some((f,i)=>part(f)!==i+1))throw Error("Une partie de la liste des followers manque.");
-  const followers=new Map();
-  for(const file of followerFiles)for(const [name,time] of instagramEntries(file))mergeEntry(followers,name,time);
-  return {followers,following:instagramEntries(followingFiles[0])};
-}
-function snapshotOf(j){
-  if(!j||typeof j!=="object")throw Error("Référence Instagram illisible.");
-  const entries=j.followers??j.entries??j;
-  const rows=new Map();
-  if(Array.isArray(entries)){
-    for(const entry of entries){
-      if(Array.isArray(entry))mergeEntry(rows,instagramName(entry[0]),String(entry[1]||""));
-      else if(typeof entry==="string")mergeEntry(rows,instagramName(entry),"");
-      else mergeEntry(rows,instagramName(entry.username||entry.name),normalizedDate(entry.timestamp||entry.date));
-    }
-  }else if(typeof entries==="object"&&entries){
-    for(const [name,time] of Object.entries(entries)){
-      const date=typeof time==="object"&&time?time.timestamp||time.date:time;
-      mergeEntry(rows,instagramName(name),String(date||"").match(/^\d{12,14}$/)?String(date):normalizedDate(date));
-    }
-  }
-  if(!rows.size)throw Error("Aucun follower trouvé dans la référence.");
-  return {rows,date:String(j.exportDate||j.date||"").match(isoDate)?.[1]||"",account:j.account||""};
-}
-async function referenceOf(file){
-  if(!file){
-    const saved=storage.get(IG_KEY);return saved?snapshotOf(JSON.parse(saved)):null;
-  }
-  if(file.size>OLD_LIMIT)throw Error("La référence est trop volumineuse.");
-  const source=await file.text();
-  let snapshot;
-  if(file.name.toLowerCase().endsWith(".json"))snapshot=snapshotOf(JSON.parse(source));
-  else if(file.name.toLowerCase().endsWith(".html"))snapshot={rows:instagramEntries({name:file.name,text:source})};
-  else snapshot=snapshotOf(source.split(/\r?\n/).map(line=>line.trim().split(/[\t,;]/)).filter(row=>instagramName(row[0])));
-  snapshot.date||=file.name.match(isoDate)?.[1]||"";
-  return snapshot;
-}
-function compareInstagram(followers,following,reference,excludes){
-  if(reference&&followers.size<reference.rows.size*.9)throw Error("Plus de 10 % de followers manquent par rapport à la référence. Vérifie le compte, la période et toutes les parties du ZIP.");
-  const previous=reference?.rows;
-  const from=previous?[...previous.keys()].filter(name=>!followers.has(name)&&!excludes.has(name)):[];
-  const added=previous?[...followers.keys()].filter(name=>!previous.has(name)&&!excludes.has(name)):[];
-  const byTime=(names,source)=>{
-    const groups=new Map();
-    for(const name of names){
-      const time=source.get(name);
-      if(time){if(!groups.has(time))groups.set(time,[]);groups.get(time).push(name);}
-    }
-    return groups;
-  };
-  const lostDates=previous?byTime(from,previous):new Map(), newDates=byTime(added,followers);
-  const renamed=[], matchedFrom=new Set(),matchedTo=new Set();
-  for(const [time,names] of lostDates){
-    const other=newDates.get(time);
-    if(names.length===1&&other?.length===1){renamed.push(names[0]+" → "+other[0]);matchedFrom.add(names[0]);matchedTo.add(other[0]);}
-  }
-  return {from:from.filter(n=>!matchedFrom.has(n)).sort(),added:added.filter(n=>!matchedTo.has(n)).sort(),renamed,
-    oneWay:[...following.keys()].filter(n=>!followers.has(n)&&!excludes.has(n)).sort(),
-    excluded:[...excludes].filter(n=>following.has(n)||previous?.has(n)).sort()};
-}
-function instagramForm(){
-  return '<form id="instagramForm" class="task-form"><label>Export Instagram <input name="archive" type="file" accept=".zip,.html,.json" multiple required></label><div class="form-pair"><label>Compte <input name="account" value="ryan.chl" pattern="[A-Za-z0-9._]{1,30}" required></label><label>Date de l’export <input name="exportDate" type="date" required></label></div><details><summary>Référence ou exclusions</summary><label>Référence précédente (facultatif) <input name="previous" type="file" accept=".json,.txt,.csv,.html"></label><label>Pseudos à exclure (facultatif) <input name="exclude" type="file" accept=".txt,.csv"></label></details><button class="action primary" type="submit">Analyser l’export</button><div class="task-result" role="status"></div></form>';
-}
-function exportBlob(data,type,name){
-  const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement("a");
-  a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
-}
-function showInstagram(result,status,followers,snapshot,report){
-  const sets=[["Disparus de l’export",result.from],["Nouveaux followers",result.added],["Changements de pseudo probables",result.renamed],["Abonnements non réciproques",result.oneWay],["Exclusions appliquées",result.excluded]];
-  const title=followers.size+" followers. "+(report?"Comparaison terminée.":"Première référence ou aucun historique importé.");
-  status.innerHTML='<p>'+esc(title)+'</p>'+sets.map(([label,names])=>'<details><summary>'+esc(label)+' · '+names.length+'</summary><div class="ig-list">'+(names.length?names.slice(0,200).map(n=>'<div>'+esc(n)+'</div>').join(""):"Aucun")+(names.length>200?'<p>Liste complète dans le rapport.</p>':"")+'</div></details>').join("")
-    +'<p class="note">Profils non vérifiés sur Instagram. Les disparitions sont relevées dans l’export Meta.</p><div class="actions"><button type="button" class="action" data-save>Garder cette référence</button><button type="button" class="action" data-export>Exporter le rapport</button><button type="button" class="action" data-snapshot>Télécharger la référence</button></div><p class="note" data-saved></p>';
-  status.querySelector("[data-save]").onclick=()=>{
-    status.querySelector("[data-saved]").textContent=storage.set(IG_KEY,JSON.stringify(snapshot))?"Référence enregistrée sur ce navigateur.":"Impossible d’enregistrer ici. Télécharge la référence.";
-  };
-  status.querySelector("[data-export]").onclick=()=>exportBlob(
-    "# Instagram · "+snapshot.account+" · "+snapshot.exportDate+"\n\n"+title+"\n\n"+sets.map(([label,l])=>"## "+label+" ("+l.length+")\n"+l.map(n=>"- "+n).join("\n")).join("\n\n"),
-    "text/markdown;charset=utf-8","instagram-"+snapshot.exportDate+".md");
-  status.querySelector("[data-snapshot]").onclick=()=>exportBlob(JSON.stringify(snapshot,null,2),"application/json","followers_"+snapshot.exportDate+".json");
-}
-function wireInstagram(){
-  const form=by("instagramForm");if(!form)return;
-  const input=form.elements.archive,date=form.elements.exportDate,status=form.querySelector(".task-result");
-  input.addEventListener("change",()=>{const found=input.files[0]?.name.match(isoDate)?.[1];if(found)date.value=found;});
-  form.addEventListener("submit",async event=>{
-    event.preventDefault();
-    const button=form.querySelector('[type="submit"]');button.disabled=true;status.textContent="Analyse en cours…";
-    try{
-      const account=form.elements.account.value.toLowerCase(),exportDate=date.value;
-      const previous=await referenceOf(form.elements.previous.files[0]);
-      const exclude=form.elements.exclude.files[0];
-      if(exclude?.size>OLD_LIMIT)throw Error("Le fichier d’exclusions est trop volumineux.");
-      const exclusions=new Set(exclude?(await exclude.text()).split(/[\r\n,;\t ]+/).map(instagramName).filter(Boolean):[]);
-      if(previous?.account&&previous.account!==account)throw Error("La référence enregistrée appartient à un autre compte.");
-      if(previous?.date&&previous.date>=exportDate)throw Error("La référence doit précéder la date de l’export. Choisis une référence plus ancienne.");
-      const {followers,following}=await currentInstagram([...input.files]);
-      const result=compareInstagram(followers,following,previous,exclusions);
-      showInstagram(result,status,followers,{account,exportDate,followers:[...followers]},!!previous);
-    }catch(error){status.textContent=error.message||"Impossible de lire cet export.";}
-    finally{button.disabled=false;}
-  });
+function cloud(x,y,s){
+  ctx.fillStyle="#ffffff";
+  [[0,0,7],[8,-3,9],[17,0,7],[8,2,8]].forEach(([dx,dy,r])=>{ctx.beginPath();ctx.arc(x+dx*s,y+dy*s,r*s,0,7);ctx.fill();});
+  ctx.fillStyle="#efe8fb"; ctx.fillRect(x-7*s,y+3*s,31*s,3*s);
 }
 
+let hits=[], tick=0, selectedId=null, k=1;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const search=by("findAgent"), found=by("found"), dialogue=by("dialogue"), sheet=by("sheet");
-let talking=null, dialogueFocus=null, sheetFocus=null;
-const localBridge=document.querySelector('meta[name="qg-bridge"]')?.content||"";
-function setupLink(){
-  return location.hostname==="127.0.0.1"?"":'<a class="action" href="http://127.0.0.1:8787/" target="_blank" rel="noopener noreferrer">Ouvrir le QG local ↗</a>';
+function slotsFor(r,n){
+  const [x0,y0,x1,y1]=r.rect;
+  const grid=(cs,rs,w)=>{const s=[];for(let cy=y0+.9; cy+2.9<=y1-.3; cy+=rs) for(let cx=x0+.9; cx+w<=x1-.5; cx+=cs) s.push({cx,cy,w});return s;};
+  const loose=grid(3,3.3,2.2);
+  return (n||0)<=loose.length?loose:grid(2.45,2.35,2);
 }
-function searchAgents(){
-  const ignored=new Set(["agent","avec","dans","de","des","du","est","je","la","le","les","l","me","m","occupe","parler","personne","pour","qui","s","un","une","veux","voir"]);
-  const words=(fold(search.value).match(/[a-z0-9]+/g)||[]).filter(w=>!ignored.has(w));
-  if(!words.length){found.hidden=true;return;}
-  const candidates=state.agents.map(a=>{
-    const title=fold(a.nom+" "+a.role), content=title+" "+fold(a.desc+" "+BY_DISTRICT.get(a.pole)?.label+" "+a.phrase);
-    return {a,score:words.every(w=>content.includes(w))?words.filter(w=>title.includes(w)).length:-1};
-  }).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score).slice(0,7);
-  found.replaceChildren();
-  for(const {a} of candidates){
-    const button=document.createElement("button"), name=document.createElement("span");
-    button.type="button";name.innerHTML='<b>'+esc(a.nom)+'</b><small>'+esc(a.role)+'</small>';
-    button.append(avatar(a,statusOf(a)),name,document.createTextNode("↗"));
-    button.addEventListener("click",()=>pickFound(a.id));
-    found.append(button);
+
+function drawRoomWalls(r,front){
+  const [x0,y0,x1,y1]=r.rect, h=9, t=.35;
+  let c=dark(r.color,.12), cap=light(r.color,.35);
+  if(r.kind==="meeting"){ c="rgba(190,225,255,.55)"; cap="#ffffff"; }
+  if(r.kind==="boss"){ c="#5b4a6e"; cap="#8c7aa3"; }
+  if(r.kind==="cafe") return;
+  const col={top:cap,left:c,right:r.kind==="meeting"?"rgba(170,210,245,.55)":dark(c,.15)};
+  if(!front){ box(x0,y0,x1-x0,t,h,0,col); box(x0,y0,t,y1-y0,h,0,col); return; }
+  const mid=(x0+x1)/2;
+  box(x0,y1-t,mid-1.4-x0,t,h,0,col); box(mid+1.4,y1-t,x1-mid-1.4,t,h,0,col);
+  box(x1-t,y0,t,y1-y0,h,0,col);
+}
+
+function draw(){
+  const t=tick; hits=[];
+  ctx.setTransform(k,0,0,k,0,0); ctx.clearRect(0,0,CW,CH);
+  // nuages + montagnes
+  cloud(40,40,1.1); cloud(CW-120,70,1.3); cloud(70,CH-120,1); cloud(CW-90,CH-60,.9); cloud(CW*0.42,CH-28,.8);
+  // île : côtés
+  const gx0=-M, gy0=-M, gx1=W+M, gy1=D+M, S=26;
+  poly([iso(gx0,gy1),iso(gx1,gy1),[iso(gx1,gy1)[0],iso(gx1,gy1)[1]+S],[iso(gx0,gy1)[0],iso(gx0,gy1)[1]+S]],"#8a5a3b",OUT);
+  poly([iso(gx1,gy0),iso(gx1,gy1),[iso(gx1,gy1)[0],iso(gx1,gy1)[1]+S],[iso(gx1,gy0)[0],iso(gx1,gy0)[1]+S]],"#6f4630",OUT);
+  poly([iso(gx0,gy1),iso(gx1,gy1),[iso(gx1,gy1)[0],iso(gx1,gy1)[1]+5],[iso(gx0,gy1)[0],iso(gx0,gy1)[1]+5]],"#4f9e3a");
+  poly([iso(gx1,gy0),iso(gx1,gy1),[iso(gx1,gy1)[0],iso(gx1,gy1)[1]+5],[iso(gx1,gy0)[0],iso(gx1,gy0)[1]+5]],"#428a31");
+  for(let i=1;i<9;i++){ const [a,b]=iso(gx0+(gx1-gx0)*i/9,gy1); rect(a-1,b+9+(i%3)*3,2,2,"#6d4430"); }
+  tile(gx0,gy0,gx1-gx0,gy1-gy0,"#6cc04a",OUT);
+  for(let i=0;i<40;i++){ const x=gx0+((i*37)%100)/100*(gx1-gx0), y=gy0+((i*61)%100)/100*(gy1-gy0);
+    if(x>-.5&&x<W+.5&&y>-.5&&y<D+.5) continue; const [a,b]=iso(x,y); rect(a-1.5,b-1,3,1.2,"#5aad3b"); }
+  // arbres derrière
+  [[-2,-1.5],[6,-2.2],[14,-2],[24,-2.3],[34,-2],[42,-2],[-2.2,8],[-2,17],[-2.3,25]].forEach(([x,y])=>pine(x,y,.9));
+  // sol bâtiment
+  for(let x=0;x<W;x++) for(let y=0;y<D;y++) tile(x,y,1,1,(x+y)%2?"#eadcbc":"#f3e8cd");
+  // sols des salles
+  for(const r of ROOMS){
+    const [x0,y0,x1,y1]=r.rect;
+    let a=light(r.color,.42), b=light(r.color,.3);
+    if(r.kind==="boss"){a="#c79a68";b="#b98b5a";} if(r.kind==="cafe"){a="#f7f1e4";b="#d8c39e";} if(r.kind==="meeting"){a="#e6ecf6";b="#d8e0ee";}
+    for(let x=x0;x<x1-.01;x+=1) for(let y=y0;y<y1-.01;y+=1){ const w=Math.min(1,x1-x), d=Math.min(1,y1-y);
+      tile(x,y,w,d,((Math.floor(x)+Math.floor(y))%2)?a:b); }
+    tile(x0,y0,x1-x0,y1-y0,null,"rgba(43,34,64,.35)");
   }
-  if(!candidates.length)found.innerHTML='<p class="empty">Aucun agent trouvé.</p>';
-  found.hidden=false;
-}
-function pickFound(id){
-  found.hidden=true;search.value="";goToDesk(id);
-}
-search.addEventListener("input",searchAgents);
-search.addEventListener("focus",()=>{if(search.value)searchAgents();});
-search.addEventListener("keydown",event=>{
-  if(event.key==="Enter"&&!found.hidden){event.preventDefault();found.querySelector("button")?.click();}
-  if(event.key==="ArrowDown"&&!found.hidden){event.preventDefault();found.querySelector("button")?.focus();}
-});
-found.addEventListener("keydown",event=>{
-  if(!["ArrowUp","ArrowDown"].includes(event.key))return;
-  event.preventDefault();
-  const next=event.key==="ArrowDown"?event.target.nextElementSibling:event.target.previousElementSibling;
-  (next||search).focus();
-});
-document.addEventListener("pointerdown",event=>{if(!event.target.closest(".finder"))found.hidden=true;});
-function conversationText(e){
-  const a=e.agent;
-  if(a.id===RYAN.id)return "Cherche un agent par son nom ou sa mission, puis rejoins-le à son bureau.";
-  if(isInstagram(a))return "Dépose ton export Instagram dans ma fiche. Je te dirai ce qui a changé et quels abonnements ne sont pas réciproques.";
-  const role=a.role?"Je m’occupe de « "+a.role+" ». ":"";
-  if(e.status==="working")return role+"Je suis à mon poste, une exécution n8n est en cours.";
-  if(e.status==="error")return role+"Ma dernière exécution a rencontré une erreur. Consulte ma fiche pour voir le statut.";
-  if(e.walking)return role+"Je suis en chemin. On peut se retrouver à mon bureau.";
-  if(e.place!==a.pole){
-    const place=BY_DISTRICT.get(e.place)?.label;
-    return role+(place?"Je fais une pause : "+place+".":"Je fais une pause.");
-  }
-  return role+"Je suis à mon bureau. Comment puis-je t’aider ?";
-}
-function openDialogue(id,source=document.activeElement){
-  const e=entities.get(id);
-  if(!e)return;
-  closeDialogue(false);closeSheet(false);keys.clear();talking=id;dialogueFocus=source;
-  e.button.setAttribute("aria-expanded","true");
-  let actions=workflowAction(e.agent);
-  if(id!==RYAN.id){
-    actions='<button type="button" class="action primary" data-dossier>'+(isInstagram(e.agent)?"Donner un fichier":"Voir la fiche")+'</button>'+actions;
-    if(!isInstagram(e.agent))actions+='<button type="button" class="action" data-directive>Donner une directive</button>';
-    if(e.walking||e.place!==e.agent.pole)actions+='<button type="button" class="action" data-desk>Rejoindre au bureau</button>';
-  }
-  dialogue.innerHTML='<div class="bubble-head"><strong>'+esc(e.agent.nom)+'</strong>'+pill(e.agent)+'<button class="icon" type="button" aria-label="Fermer la conversation">×</button></div><p>'+esc(conversationText(e))+'</p>'+(actions?'<div class="actions">'+actions+'</div>':"");
-  dialogue.firstElementChild.prepend(avatar(e.agent,e.status));
-  dialogue.hidden=false;
-  dialogue.querySelector(".icon").onclick=()=>closeDialogue();
-  const dossier=dialogue.querySelector("[data-dossier]");
-  if(dossier)dossier.onclick=()=>openSheet(id,dialogueFocus);
-  const directive=dialogue.querySelector("[data-directive]");
-  if(directive)directive.onclick=()=>{openSheet(id,dialogueFocus);by("directiveForm").elements.instruction.focus();};
-  const desk=dialogue.querySelector("[data-desk]");if(desk)desk.onclick=()=>goToDesk(id);
-  (dossier||dialogue.querySelector(".icon")).focus({preventScroll:true});
-}
-function closeDialogue(focus=true){
-  if(dialogue.hidden)return;
-  entities.get(talking)?.button.setAttribute("aria-expanded","false");
-  dialogue.hidden=true;talking=null;keys.clear();if(focus)dialogueFocus?.focus?.({preventScroll:true});
-}
-function directiveForm(a){
-  const draft=storage.get("draft:"+a.id)||"";
-  const send=!!localBridge&&(a.outil==="n8n"||a.outil==="claude");
-  const controls=send?'<div class="form-pair"><label>Modèle<select name="model"><option value="sonnet">Sonnet</option><option value="opus">Opus</option><option value="haiku">Haiku</option></select></label><label>Niveau d’effort<select name="effort"><option value="low">Faible</option><option value="medium">Moyen</option><option value="high" selected>Élevé</option></select></label></div>':"";
-  const note=send?"Claude prépare la réponse ici. Tu peux ensuite appliquer la proposition dans n8n.":a.outil==="gpt"?"Le brouillon reste sur cet appareil.": "Envoi depuis la version locale avec une session Claude Code active.";
-  return '<form id="directiveForm" class="task-form"><label>Ta directive<textarea name="instruction" required maxlength="6000" placeholder="Quand ce cas arrive…">'+esc(draft)+'</textarea></label>'+controls+'<p class="note">'+esc(note)+'</p><div class="actions"><button type="submit" class="action primary">'+(send?"Envoyer à Claude":"Enregistrer le brouillon")+'</button>'+(!send&&a.outil!=="gpt"?setupLink():"")+'</div><div class="task-result" role="status"></div></form>';
-}
-function wireDirective(a){
-  const form=by("directiveForm");if(!form)return;
-  const output=form.querySelector(".task-result");
-  form.addEventListener("submit",async event=>{
-    event.preventDefault();
-    const text=form.elements.instruction.value.trim();
-    if(!text)return;
-    const saved=storage.set("draft:"+a.id,text);
-    if(!localBridge||a.outil==="gpt"){
-      output.textContent=saved?"Brouillon enregistré.":"Impossible d’enregistrer le brouillon sur cet appareil.";
-      return;
+  // murs du bâtiment
+  const WH=40, WC="#f5e9c8", WL="#e8d7ae";
+  poly([iso(0,0),iso(W,0),iso(W,0,WH),iso(0,0,WH)],WC,OUT);
+  poly([iso(0,0),iso(0,D),iso(0,D,WH),iso(0,0,WH)],WL,OUT);
+  poly([iso(0,0,WH),iso(W,0,WH),iso(W,-.5,WH),iso(0,-.5,WH)],"#d8c08c",OUT);
+  poly([iso(0,0,WH),iso(0,D,WH),iso(-.5,D,WH),iso(-.5,0,WH)],"#cdb47f",OUT);
+  poly([iso(0,0),iso(W,0),iso(W,0,3),iso(0,0,3)],"#c9a26f");
+  poly([iso(0,0),iso(0,D),iso(0,D,3),iso(0,0,3)],"#b8925f");
+  for(let i=2;i<W-2;i+=4.5){ poly([iso(i,0,15),iso(i+2.6,0,15),iso(i+2.6,0,33),iso(i,0,33)],"#ffffff",OUT);
+    poly([iso(i+.25,0,16.5),iso(i+2.35,0,16.5),iso(i+2.35,0,31.5),iso(i+.25,0,31.5)],"#a9d8f5");
+    poly([iso(i+1.25,0,16.5),iso(i+1.35,0,16.5),iso(i+1.35,0,31.5),iso(i+1.25,0,31.5)],"#ffffff"); }
+  for(let i=3;i<D-2;i+=5){ poly([iso(0,i,15),iso(0,i+2.6,15),iso(0,i+2.6,33),iso(0,i,33)],"#ffffff",OUT);
+    poly([iso(0,i+.25,16.5),iso(0,i+2.35,16.5),iso(0,i+2.35,31.5),iso(0,i+.25,31.5)],"#9fcff0"); }
+  // salles, de l'arrière vers l'avant
+  const overlays=[];
+  const list=allAgents();
+  ROOMS.slice().sort((a,b)=>(a.rect[0]+a.rect[1])-(b.rect[0]+b.rect[1])).forEach(r=>{
+    const [x0,y0,x1,y1]=r.rect;
+    drawRoomWalls(r,false);
+    if(r.kind==="office"){
+      const members=list.filter(a=>a.pole===r.id);
+      plant(x1-1.2,y1-1.3);
+      slotsFor(r,members.length).forEach((s,i)=>{
+        const a=members[i]; const [sx,F]=iso(s.cx+s.w/2,s.cy+.7); let st=null;
+        if(a){ st=statusOf(a); person(ctx,sx,F,a,t,st); }
+        else { ctx.fillStyle=OUT; ctx.fillRect(sx-6.2,F-20.7,12.4,13.4); ctx.fillStyle="#4a4560"; ctx.fillRect(sx-5.5,F-20,11,12); }
+        desk(s.cx,s.cy,a,st,s.w);
+        if(a){ hands(sx,F,a,t,st); hits.push({id:a.id,x0:sx-7,x1:sx+7,y0:F-27,y1:F+2,sx,F}); overlays.push(()=>bubble(sx,F,st,t,a.id)); }
+      });
     }
-    const button=form.querySelector("button[type=submit]");
-    button.disabled=true;output.textContent="Claude examine ta directive…";
-    try{
-      const payload={instruction:text,model:form.elements.model.value,effort:form.elements.effort.value,agent:a.nom,role:a.role,description:a.desc,workflow:wfOf(a)?.name||"",tool:a.outil};
-      const response=await fetch("/directive",{method:"POST",headers:{"Content-Type":"application/json","X-QG-Session":localBridge},body:JSON.stringify(payload)});
-      const result=await response.json();
-      output.textContent=response.ok?result.reply:result.error;
-    }catch{output.textContent="La connexion locale avec Claude a été interrompue. Ton brouillon est conservé si le stockage du navigateur est disponible.";}
-    finally{button.disabled=false;}
+    if(r.kind==="boss"){
+      box(19,2,3,2,.1,0,{top:"#8a3b4a",left:"#6e2f3b",right:"#5a2630"},null);
+      box(x1-1.6,y0+.6,1,3.2,15,0,{top:"#7a5236",left:"#5f3f29",right:"#4c3221"});
+      for(let i=0;i<3;i++) box(x1-1.55,y0+.8+i*1,.15,.7,4,4+i*3.5,{top:["#e15b5b","#5b8fe0","#f2c94c"][i]});
+      plant(x0+.8,y0+.7,1.2); plant(x1-1.4,y1-1.4,1.1);
+      const [sx,F]=iso(22.6,3.7);
+      person(ctx,sx,F,RYAN,t,"working");
+      box(21,4.7,3.6,1.3,8,0,{top:"#8a5a35",left:"#6b4327",right:"#58361f"});
+      box(21.3,4.85,1,.18,6,8,{top:"#3a3f4d",left:"#2a2e3a",right:"#1f222b"});
+      box(23.4,5,.5,.4,2.5,8,{top:"#f2c94c",left:"#c9a12c",right:"#a8851f"});
+      hands(sx,F,RYAN,t,"idle");
+      hits.push({id:"ryan",x0:sx-7,x1:sx+7,y0:F-27,y1:F+2,sx,F}); overlays.push(()=>bubble(sx,F,"boss",t,"ryan"));
+      [[17.5,6.4],[19,6.4]].forEach(([x,y])=>box(x,y,.9,.9,4,0,{top:"#6e5a8a",left:"#57476f",right:"#463a5a"}));
+    }
+    if(r.kind==="cafe"){
+      box(x0+1,y0+.6,6,1.2,8,0,{top:"#d9b48a",left:"#a9774d",right:"#8f6340"});
+      box(x0+1.4,y0+.8,1,.8,6,8,{top:"#d64545",left:"#b03535",right:"#922b2b"});
+      box(x0+3,y0+.9,.5,.4,2,8,{top:"#ffffff"});
+      box(x0+8.5,y0+.6,1.4,1.2,16,0,{top:"#eef2f6",left:"#cfd7e0",right:"#b9c3ce"});
+      [[x0+2.5,y0+4],[x0+6.5,y0+4.4],[x0+4.5,y0+6.4],[x0+9.5,y0+5.5]].forEach(([x,y])=>{
+        box(x,y,1.3,1.3,6,0,{top:"#ffffff",left:"#d9dbe3",right:"#c5c7d1"});
+        box(x-.9,y+.3,.6,.6,3.5,0,{top:"#e8b84a"}); box(x+1.6,y+.4,.6,.6,3.5,0,{top:"#e8b84a"});
+      });
+      plant(x1-1.2,y1-1.2,1.1); plant(x0+.4,y1-1.2,1);
+    }
+    if(r.kind==="meeting"){
+      box(x0+2.5,y0+2.5,8,2.4,6,0,{top:"#ffffff",left:"#d9dbe3",right:"#c5c7d1"});
+      for(let i=0;i<5;i++){ box(x0+3+i*1.6,y0+1.5,.7,.7,4,0,{top:"#5d6475"}); box(x0+3+i*1.6,y0+5.3,.7,.7,4,0,{top:"#5d6475"}); }
+      box(x0+.5,y0+2.6,.2,2.4,12,3,{top:"#2a2e3a",left:"#2a2e3a",right:"#1f222b"});
+      plant(x1-1.3,y0+.6);
+    }
+    drawRoomWalls(r,true);
   });
+  // arbres devant
+  [[-1.5,D+1.6],[8,D+2.2],[17,D+1.8],[27,D+2.2],[37,D+1.8],[W+1.6,D+1.5],[W+2,20],[W+1.8,10],[W+2.2,1]].forEach(([x,y])=>pine(x,y,1));
+  overlays.forEach(f=>f());
 }
-function workflowSummary(a){
-  const w=wfOf(a), runs=execsOf(a), recent=(n,predicate=()=>true)=>runs.filter(e=>Date.now()-runTime(e)<n*HOURS&&predicate(e)).length;
-  const history=runs.slice(0,14).map(e=>{
-    const color=e.status==="success"?"#56dba4":isFailure(e)?"#ff7897":STATUS[statusOf(a)][1];
-    return '<i title="'+esc(e.status+" · "+fmtDate(e.startedAt||e.createdAt))+'" style="background:'+color+'"></i>';
-  }).join("");
-  return '<div class="box"><h4>Suivi n8n</h4><dl class="kv"><dt>Workflow</dt><dd>'+esc(w?.name||"—")+'</dd><dt>Publication</dt><dd>'+(w?(w.active?"Publié":"Non publié"):"—")+'</dd><dt>Déclencheur</dt><dd>'+esc(a.declencheur||"—")+'</dd><dt>Dernière exécution</dt><dd>'+esc(runs[0]?fmtDate(runs[0].startedAt||runs[0].createdAt):"—")+'</dd><dt>Exécutions · 24 h / 7 j</dt><dd>'+recent(24)+' / '+recent(168)+'</dd><dt>Erreurs · 7 j</dt><dd>'+recent(168,isFailure)+'</dd><dt>Dernière modification</dt><dd>'+esc(w?.updatedAt?fmtDate(w.updatedAt):"—")+'</dd></dl>'+(history?'<div class="runs" aria-label="Dernières exécutions">'+history+'</div>':"")+'</div>';
+
+function bubble(sx,F,st,t,id){
+  const y=F-31;
+  if(id===selectedId){ const b=reduce?0:(t%6<3?0:1.5);
+    ctx.beginPath(); ctx.moveTo(sx-5,y-4+b); ctx.lineTo(sx+5,y-4+b); ctx.lineTo(sx,y+2+b); ctx.closePath();
+    ctx.fillStyle="#e8b84a"; ctx.fill(); ctx.strokeStyle=OUT; ctx.lineWidth=.8; ctx.stroke(); return; }
+  if(st==="working"){ ctx.beginPath(); ctx.arc(sx,y,2.6,0,7); ctx.fillStyle=OUT; ctx.fill();
+    ctx.beginPath(); ctx.arc(sx,y,1.9,0,7); ctx.fillStyle=(t%4<2||reduce)?"#3fbf6a":"#7ee39b"; ctx.fill(); }
+  else if(st==="error"||st==="missing"){ ctx.fillStyle=OUT; ctx.fillRect(sx-4,y-6,8,10); ctx.fillStyle="#d64545"; ctx.fillRect(sx-3.3,y-5.3,6.6,8.6);
+    ctx.fillStyle="#fff"; ctx.fillRect(sx-.7,y-4,1.4,4.4); ctx.fillRect(sx-.7,y+1.2,1.4,1.4); }
+  else if(st==="paused"){ const o=reduce?0:(t%8)/2; ctx.fillStyle="#4a4560"; ctx.font="bold 7px Nunito, sans-serif";
+    ctx.fillText("z",sx+3,y+2-o); ctx.font="bold 9px Nunito, sans-serif"; ctx.fillText("Z",sx+6,y-4-o); }
+  else if(st==="boss"){ ctx.fillStyle=OUT; ctx.fillRect(sx-5,y-3,10,5.4); ctx.fillStyle="#f2c94c";
+    ctx.beginPath(); ctx.moveTo(sx-4.3,y+1.8); ctx.lineTo(sx-4.3,y-4); ctx.lineTo(sx-2,y-1); ctx.lineTo(sx,y-5); ctx.lineTo(sx+2,y-1); ctx.lineTo(sx+4.3,y-4); ctx.lineTo(sx+4.3,y+1.8); ctx.closePath(); ctx.fill(); }
 }
-function openSheet(id,source=document.activeElement){
-  const e=entities.get(id);if(!e)return;
-  closeDialogue(false);keys.clear();sheetFocus=source;
-  const a=e.agent,d=BY_DISTRICT.get(a.pole);
-  const actions=(id!==RYAN.id?'<button class="action" type="button" data-join>Rejoindre au bureau</button>':"")+workflowAction(a)+realLink(a);
-  const parts=[];
-  if(a.desc)parts.push('<p>'+esc(a.desc)+'</p>');
-  if(actions)parts.push('<div class="actions">'+actions+'</div>');
-  if(a.outil==="n8n")parts.push(workflowSummary(a));
-  else if(a.phrase)parts.push('<div class="box"><h4>Comment le lancer</h4><p class="phrase">'+esc(a.phrase)+'</p></div>');
-  if(isInstagram(a))parts.push('<div class="box"><h4>Analyse Instagram</h4><p class="note">Analyse locale du ZIP Meta, avec comparaison si tu fournis une référence.</p>'+instagramForm()+'</div>');
-  if(id!==RYAN.id)parts.push('<div class="box"><h4>Directive</h4>'+directiveForm(a)+'</div>');
-  else{
-    const alerted=state.agents.filter(agent=>["error","missing"].includes(statusOf(agent)));
-    parts.push('<div class="box"><h4>À surveiller</h4><p>'+esc(alerted.length?alerted.map(x=>x.nom+" · "+x.role).join(", "):state.wfs?"Aucune erreur ni association manquante.":"Statut n8n indisponible.")+'</p></div>');
+
+/* ============ taille, étiquettes, interactions ============ */
+const scene=document.getElementById("scene"), wrapEl=document.getElementById("sceneWrap");
+function layout(){
+  const w=wrapEl.clientWidth, cssW=Math.max(Math.min(w,1200),760);
+  scene.style.width=cssW+"px";
+  const dpr=Math.min(window.devicePixelRatio||1,3);
+  cv.width=Math.round(cssW*dpr); cv.height=Math.round(cssW*CH/CW*dpr); k=cv.width/CW;
+  if(cssW>w) wrapEl.scrollLeft=(cssW-w)/2;
+  document.getElementById("plates").style.fontSize=Math.max(9,Math.min(12,cssW/95))+"px";
+  draw();
+}
+function plates(){
+  const box=document.getElementById("plates"); box.innerHTML="";
+  for(const r of ROOMS){
+    const [x0,y0,x1,y1]=r.rect, [sx,sy]=iso((x0+x1)/2,y0,11);
+    const d=document.createElement("div"); d.className="plate"; d.style.background=r.color;
+    d.style.left=(sx/CW*100)+"%"; d.style.top=(sy/CH*100)+"%";
+    d.innerHTML=`<i></i>${esc(r.label)}${r.sub?` <small>· ${esc(r.sub)}</small>`:""}`;
+    box.appendChild(d);
   }
-  sheet.innerHTML='<div class="head"><div><h3>'+esc(a.nom)+'</h3><div class="role">'+esc(a.role)+'</div><div class="tags">'+chip(a)+pill(a)+'<span class="pill">'+esc(d.label)+'</span></div></div><button class="icon" type="button" aria-label="Fermer la fiche">×</button></div>'+parts.join("");
-  sheet.firstElementChild.prepend(avatar(a,e.status));
-  sheet.hidden=false;sheet.scrollTop=0;
-  sheet.querySelector(".head .icon").onclick=()=>closeSheet();
-  const join=sheet.querySelector("[data-join]");if(join)join.onclick=()=>goToDesk(id);
-  wireDirective(a);wireInstagram();
-  sheet.querySelector(".head .icon").focus({preventScroll:true});
 }
-function closeSheet(focus=true){
-  if(sheet.hidden)return;
-  sheet.hidden=true;keys.clear();if(focus)sheetFocus?.focus?.({preventScroll:true});
+function pointer(e){
+  const b=cv.getBoundingClientRect(), x=(e.clientX-b.left)/b.width*CW, y=(e.clientY-b.top)/b.height*CH;
+  return hits.slice().reverse().find(h=>x>=h.x0&&x<=h.x1&&y>=h.y0&&y<=h.y1);
 }
-document.addEventListener("keydown",event=>{
-  if(event.key!=="Escape")return;
-  if(!sheet.hidden)closeSheet();
-  else if(!dialogue.hidden)closeDialogue();
-  else if(!found.hidden){found.hidden=true;search.focus();}
-});
+const tip=document.getElementById("tip");
+cv.addEventListener("mousemove",e=>{const h=pointer(e); cv.style.cursor=h?"pointer":"default";
+  if(h){const a=findAgent(h.id); tip.hidden=false; tip.textContent=`${a.nom} · ${a.role}`; tip.style.left=(h.sx/CW*100)+"%"; tip.style.top=((h.F-34)/CH*100)+"%";}
+  else tip.hidden=true;});
+cv.addEventListener("mouseleave",()=>tip.hidden=true);
+cv.addEventListener("click",e=>{const h=pointer(e); if(h) openSheet(h.id);});
+
+/* ============ panneaux ============ */
+function findAgent(id){return id==="ryan"?RYAN:allAgents().find(a=>a.id===id);}
+const TZ="America/Martinique";
+function rel(s){ if(!s) return "jamais"; const d=(Date.now()-Date.parse(s))/1000;
+  if(d<60) return "à l'instant"; if(d<3600) return `il y a ${Math.round(d/60)} min`; if(d<86400) return `il y a ${Math.round(d/3600)} h`;
+  const j=Math.round(d/86400); return `il y a ${j} jour${j>1?"s":""}`; }
+const abs=s=>new Date(s).toLocaleString("fr-FR",{timeZone:TZ,day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const chip=o=>TOOLS[o]?`<span class="chip" style="background:${TOOLS[o].color}">${TOOLS[o].label}</span>`:"";
+function avatar(a,w,h,st){
+  const c=document.createElement("canvas"), r=Math.min(window.devicePixelRatio||1,3)*2.2; c.width=w*r; c.height=h*r;
+  const g=c.getContext("2d"); g.scale(r,r); person(g,w/2,h+1,a,0,st==="paused"?"paused":"idle"); return c;
+}
 function renderStats(){
-  by("stAgents").textContent=String(state.agents.length);
-  by("stOn").textContent=state.wfs?state.wfs.filter(w=>w.active).length+"/"+state.wfs.length:"–";
-  const within=(e,h)=>Date.now()-runTime(e)<h*HOURS;
-  by("st24").textContent=state.execs?state.execs.filter(e=>within(e,24)).length:"–";
-  by("stErr").textContent=state.execs?state.execs.filter(e=>within(e,168)&&isFailure(e)).length:"–";
+  document.getElementById("stAgents").textContent=allAgents().length;
+  document.getElementById("stOn").textContent=state.wfs?`${state.wfs.filter(w=>w.active).length}/${state.wfs.length}`:"–";
+  const now=Date.now();
+  document.getElementById("st24").textContent=state.execs?state.execs.filter(e=>now-Date.parse(e.startedAt)<24*H).length:"–";
+  document.getElementById("stErr").textContent=state.execs?state.execs.filter(e=>(e.status==="error"||e.status==="crashed")&&now-Date.parse(e.startedAt)<168*H).length:"–";
 }
 function renderRoster(){
-  const root=by("roster");root.replaceChildren();
-  for(const d of DISTRICTS.filter(d=>d.office)){
-    const section=document.createElement("section");section.className="pole";
-    const members=d.id==="direction"?[RYAN]:state.agents.filter(a=>a.pole===d.id);
-    section.innerHTML='<h3><i class="swatch" style="--swatch:'+d.color+'"></i>'+esc(d.label)+'<small>'+members.length+' agent'+(members.length===1?"":"s")+'</small></h3><ul></ul>';
-    const list=section.querySelector("ul");
-    if(!members.length)list.innerHTML='<li class="empty">Aucun agent.</li>';
-    for(const a of members){
-      const item=document.createElement("li"),button=document.createElement("button");
-      button.type="button";button.className="row";
-      button.innerHTML='<span class="who"><b>'+esc(a.nom)+'</b> '+chip(a)+'<div>'+esc(a.role)+'</div></span>'+pill(a);
-      button.prepend(avatar(a,statusOf(a)));button.addEventListener("click",()=>openSheet(a.id,button));item.append(button);list.append(item);
-    }
-    root.append(section);
+  const root=document.getElementById("roster"); root.innerHTML="";
+  const list=allAgents();
+  for(const r of ROOMS.filter(r=>r.kind==="office"||r.kind==="boss")){
+    const members=r.kind==="boss"?[RYAN]:list.filter(a=>a.pole===r.id);
+    const sec=document.createElement("div"); sec.className="pole";
+    sec.innerHTML=`<h2><span class="plate" style="background:${r.color}"><i></i>${esc(r.label)}</span><small>${members.length} agent${members.length>1?"s":""}</small></h2><ul></ul>`;
+    const ul=sec.querySelector("ul");
+    if(!members.length) ul.innerHTML=`<li class="empty">Aucun agent pour l'instant.</li>`;
+    members.forEach(a=>{
+      const st=statusOf(a), li=document.createElement("li"), b=document.createElement("button");
+      b.className="row"; b.type="button"; b.appendChild(avatar(a,15,17,st));
+      const ex=execsOf(a)[0];
+      const meta=a.outil==="n8n"?(ex?`dernier run ${rel(ex.startedAt)}`:(state.execs?"aucun run récent":"")):(a.phrase?`« ${a.phrase} »`:"");
+      const pill=a.outil==="boss"?`<span class="pill s-demand">Toi</span>`:`<span class="pill ${STATUS[st].cls}">${STATUS[st].label}</span>`;
+      b.insertAdjacentHTML("beforeend",`<div class="who"><b>${esc(a.nom)}</b> ${chip(a.outil)}<div>${esc(a.role)}${meta?" · "+esc(meta):""}</div></div>${pill}`);
+      b.addEventListener("click",()=>openSheet(a.id)); li.appendChild(b); ul.appendChild(li);
+    });
+    root.appendChild(sec);
   }
 }
-function live(message,klass=""){
-  const status=by("live");status.textContent=message;status.className="live "+klass;
+const sheet=document.getElementById("sheet"); let lastFocus=null;
+function openSheet(id){selectedId=id; lastFocus=document.activeElement; renderSheet(); sheet.hidden=false; draw(); sheet.querySelector(".close")?.focus();}
+function closeSheet(){sheet.hidden=true; selectedId=null; draw(); lastFocus?.focus?.();}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden) closeSheet();});
+function attention(){
+  if(!state.wfs) return `<p class="note">${esc(state.msg||"Statut n8n indisponible.")}</p>`;
+  const items=allAgents().filter(a=>a.outil==="n8n").map(a=>({a,st:statusOf(a)})).filter(x=>["error","missing","paused"].includes(x.st));
+  if(!items.length) return `<p class="note">Rien à signaler, tous les workflows n8n tournent.</p>`;
+  return `<dl class="kv">${items.map(({a,st})=>`<dt>${esc(a.nom)}</dt><dd><span class="pill ${STATUS[st].cls}">${STATUS[st].label}</span> ${esc(a.role)}</dd>`).join("")}</dl>`;
 }
-async function load(){
-  if(state.busy)return;
-  state.busy=true;by("refresh").disabled=true;
-  if(!state.at)live("Synchronisation n8n…");
-  try{
-    const response=await fetch(API_URL,{cache:"no-store",signal:AbortSignal.timeout(15000)});
-    if(!response.ok)throw Error("HTTP "+response.status);
-    const j=await response.json();
-    if(!j||!Array.isArray(j.agents)&&!Array.isArray(j.workflows))throw Error("Format inattendu");
-    state.wfs=Array.isArray(j.workflows)?j.workflows.filter(w=>w?.id).map(w=>({...w,id:String(w.id)})):null;
-    state.workflowById=new Map((state.wfs||[]).map(w=>[w.id,w]));
-    state.execs=Array.isArray(j.executions)?j.executions.filter(e=>e?.workflowId).sort((a,b)=>runTime(b)-runTime(a)):null;
-    state.runsById=new Map();
-    for(const e of state.execs||[]){
-      const id=String(e.workflowId);
-      if(!state.runsById.has(id))state.runsById.set(id,[]);
-      state.runsById.get(id).push(e);
-    }
-    state.agents=rosterData(normalize(j.agents),state.wfs);state.at=Date.now();
-    live(state.wfs?"n8n synchronisé · "+realTime.format(new Date(state.at)):"Agents chargés · n8n indisponible",state.wfs?"on":"err");
-    renderStats();renderRoster();syncEntities();
-    if(!found.hidden)searchAgents();
-  }catch{
-    live(state.at?"n8n indisponible · dernières données affichées":"Synchronisation n8n indisponible","err");
-  }finally{state.busy=false;by("refresh").disabled=false;}
-}
-by("refresh").addEventListener("click",load);
-updateTheme();placeLandmarks();renderStats();renderRoster();syncEntities();setView(true);
-load();
-setInterval(()=>{if(document.visibilityState==="visible")load();},15*60_000);
-setInterval(()=>{if(theme.value==="auto")updateTheme();},60_000);
-let lastFrame=performance.now();
-function frame(now){
-  if(now-lastFrame>=31){
-    const dt=Math.min(.09,(now-lastFrame)/1000);
-    lastFrame=now;
-    updateAgents(Date.now(),dt);
-    if(firstPerson){
-      if(by("dialogue").hidden&&by("sheet").hidden)movePlayer(dt);
-      streetFrame(now);
-      const name=districtName();
-      if(districtLabel.textContent!==name)districtLabel.textContent=name;
-    }else mapFrame(now);
+function renderSheet(){
+  const a=findAgent(selectedId); if(!a){sheet.hidden=true;return;}
+  const st=statusOf(a), r=ROOMS.find(x=>x.id===a.pole); let body="";
+  if(a.outil==="boss"){
+    const L=allAgents(), n=o=>L.filter(x=>x.outil===o).length;
+    body=`<p>Le patron. ${n("n8n")} agents sur n8n, ${n("claude")} sur Claude, ${n("gpt")} sur GPT.</p><div class="box"><h4>À surveiller</h4>${attention()}</div>`;
+  } else if(a.outil==="n8n"){
+    const w=wfOf(a), ex=execsOf(a), now=Date.now();
+    const c24=ex.filter(e=>now-Date.parse(e.startedAt)<24*H).length, c7=ex.filter(e=>now-Date.parse(e.startedAt)<168*H).length;
+    const e7=ex.filter(e=>(e.status==="error"||e.status==="crashed")&&now-Date.parse(e.startedAt)<168*H).length;
+    const runs=ex.slice(0,14).map(e=>`<i title="${esc(e.status)} · ${esc(abs(e.startedAt))}" style="background:${e.status==="success"?"#3fbf6a":(e.status==="error"||e.status==="crashed")?"#d64545":"#b9bccb"}"></i>`).join("");
+    body=`<p>${esc(a.desc||w?.description||"")}</p><div class="box"><h4>Statut n8n</h4>${state.wfs?`<dl class="kv">
+      <dt>Workflow</dt><dd>${w?esc(w.name):"introuvable"}</dd>
+      <dt>Publication</dt><dd>${w?(w.active?"Publié":"Non publié"):"–"}</dd>
+      <dt>Déclencheur</dt><dd>${esc(a.declencheur||"–")}</dd>
+      <dt>Dernier run</dt><dd>${ex[0]?`${rel(ex[0].startedAt)} · ${esc(abs(ex[0].startedAt))}`:"aucun run récent"}</dd>
+      <dt>Runs 24 h / 7 j</dt><dd>${c24} / ${c7}</dd>
+      <dt>Erreurs 7 j</dt><dd>${e7}</dd>
+      <dt>Modifié</dt><dd>${w?esc(rel(w.updatedAt)):"–"}</dd></dl>${runs?`<div class="runs">${runs}</div>`:""}`:`<p class="note">${esc(state.msg||"Statut n8n indisponible.")}</p>`}</div>`;
+  } else {
+    body=`<p>${esc(a.desc)}</p><div class="box"><h4>Comment le lancer</h4><p>Dans ${a.outil==="gpt"?"ChatGPT":"Claude"}, dis :</p><p style="margin-top:8px"><span class="phrase">« ${esc(a.phrase||"…")} »</span></p></div>`;
   }
-  requestAnimationFrame(frame);
+  sheet.innerHTML=`<div class="head"></div>${body}`;
+  const head=sheet.querySelector(".head"); head.appendChild(avatar(a,26,30,st));
+  head.insertAdjacentHTML("beforeend",`<div style="min-width:0"><h3>${esc(a.nom)}</h3><div class="role">${esc(a.role)}</div><div class="tags">${chip(a.outil)}${a.outil!=="boss"?`<span class="pill ${STATUS[st].cls}">${STATUS[st].label}</span>`:""}${r?`<span class="plate" style="position:static;transform:none;background:${r.color}"><i></i>${esc(r.label)}</span>`:""}</div></div><button class="close" type="button" aria-label="Fermer la fiche">×</button>`);
+  head.querySelector(".close").addEventListener("click",closeSheet);
 }
-requestAnimationFrame(frame);
+function setLive(cls,txt){const el=document.getElementById("live"); el.className="live "+cls; el.innerHTML=`<i></i><span>${esc(txt)}</span>`;}
+function refreshAll(){renderStats(); renderRoster(); if(!sheet.hidden) renderSheet(); draw();}
 
+/* ============ données ============ */
+async function load(){
+  if(!API_URL||API_URL.startsWith("__")){ state.msg="Statut n8n indisponible : aucune API configurée."; setLive("",state.msg); refreshAll(); return; }
+  setLive("","Synchro n8n…");
+  try{
+    const res=await fetch(API_URL,{cache:"no-store"});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    const j=await res.json();
+    if(Array.isArray(j.agents)&&j.agents.length) state.agents=normalize(j.agents);
+    state.wfs=Array.isArray(j.workflows)?j.workflows:null;
+    state.execs=Array.isArray(j.executions)?j.executions.slice().sort((a,b)=>Date.parse(b.startedAt)-Date.parse(a.startedAt)):null;
+    state.at=j.generatedAt||new Date().toISOString(); state.msg="";
+    setLive("on",`n8n en direct · ${new Date(state.at).toLocaleTimeString("fr-FR",{timeZone:TZ,hour:"2-digit",minute:"2-digit"})}`);
+  }catch(err){
+    state.msg="n8n ne répond pas. Vérifie que le workflow « QG - API agents » est publié.";
+    setLive("err",state.msg);
+  }
+  refreshAll();
+}
+document.getElementById("refresh").addEventListener("click",load);
+layout(); plates(); refreshAll(); load();
+let rt; addEventListener("resize",()=>{clearTimeout(rt); rt=setTimeout(layout,120);});
+if(!reduce) setInterval(()=>{tick++; draw();},200);
+setInterval(()=>{ if(document.visibilityState==="visible") load(); }, 15*60e3);
 </script>
 </body>
 </html>
