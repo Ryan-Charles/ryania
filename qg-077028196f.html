@@ -427,7 +427,7 @@ function goToDesk(id){
   e.stayUntil=Date.now()+90000;e.targetKey=null;e.path=[];e.pos={...e.home};e.place=e.agent.pole;e.lane=e.homeLane;
   activeRoom=ROOMS.get(e.agent.pole)||null;
   if(activeRoom)renderer?.world(activeRoom);
-  const offsets=[[17,8],[-17,8],[21,0],[-21,0],[0,20],[0,-20],[14,-12],[-14,-12]];
+  const offsets=[[23,9],[-23,9],[24,0],[-24,0],[0,23],[0,-23],[17,8],[-17,8],[14,-12],[-14,-12]];
   const offset=offsets.find(([x,y])=>canStand(e.home.x+x,e.home.y+y))||[0,6];
   player.x=e.home.x+offset[0];player.y=e.home.y+offset[1];
   player.angle=Math.atan2(-offset[1],-offset[0]);pitch=-.07;
@@ -1367,7 +1367,7 @@ function streetFrame(now){
   renderer.draw(camera,activeRoom,corpus,now);
   g.clearRect(0,0,w,h);
   const blocked=activeRoom?[]:[...ROOMS.values()];
-  const labels=[];
+  const labels=[], seenBodies=[];
   hoverSpots=[];let closest=null,score=Infinity;
   corpus.sort((a,b)=>a.depth-b.depth);
   for(const {x,depth,entity:e} of corpus){
@@ -1375,10 +1375,13 @@ function streetFrame(now){
     const base=project(e.pos.x,e.pos.y,activeRoom?0:1.4);
     const head=project(e.pos.x,e.pos.y,activeRoom?27.7:29);
     if(!head||!base)continue;
+    const bodyWidth=clamp(focal/depth*6.4,8,w/2);
+    const covered=seenBodies.some(r=>Math.abs(head.x-r.x)<r.width&&head.y-9>r.top&&head.y-9<r.bottom);
+    seenBodies.push({x:head.x,top:head.y,width:bodyWidth,bottom:base.y});
     const dist=distance(player,e.pos), gap=Math.abs(x-w/2), center=gap/w;
     if(dist<46&&center<.21&&dist+center*69<score){score=dist+center*69;closest=e;}
-    if(dist<64)hoverSpots.push({x,y:base.y,width:clamp(focal/depth*6.4,8,90),height:base.y-head.y,id:e.agent.id});
-    if(depth>100&&center>.18)continue;
+    if(dist<64)hoverSpots.push({x,y:base.y,width:Math.min(bodyWidth,90),height:base.y-head.y,id:e.agent.id});
+    if(covered||(depth>100&&center>.18))continue;
     if(head.y<11||head.y>h-21)continue;
     const size=clamp(w/87,9,13);
     g.font="600 "+size+"px system-ui, sans-serif";g.textBaseline="middle";
