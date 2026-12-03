@@ -63,7 +63,7 @@ select,.icon{background:var(--panel);border:1px solid var(--edge);border-radius:
 .marker::before{content:attr(data-name);display:none;position:absolute;bottom:100%;margin-bottom:3px;padding:3px 8px;border-radius:8px;background:#0f1126;color:#fff;white-space:nowrap;font-size:11px}
 .marker:is(:hover,:focus-visible,[aria-expanded=true])::before{display:block}
 .marker.player{border-color:var(--glow);background:#22162c85}
-.walk{position:relative;aspect-ratio:1200/570;min-height:330px}
+.walk{position:relative;height:clamp(320px,calc(100dvh - 245px),570px)}
 .walk canvas{position:absolute;inset:0;object-fit:fill;touch-action:none;cursor:grab}
 .walk canvas:active{cursor:grabbing}
 .reticle{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;border:1px solid #fff9;box-shadow:0 0 4px #071125;transform:translate(-50%,-50%);pointer-events:none}
@@ -74,7 +74,7 @@ select,.icon{background:var(--panel);border:1px solid var(--edge);border-radius:
 .pad button:first-child{grid-column:2}.pad button:nth-child(2){grid-column:1}.turn{grid-template-columns:repeat(2,1fr)}
 .interact{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);border-radius:14px;border:1px solid #91eaff90;background:#141a36ec;color:#fff;padding:7px 12px;max-width:45%;box-shadow:0 0 20px #37cdfb44}
 kbd{font:700 11px var(--title);padding:2px 4px;border:1px solid #8a9bc0;border-radius:4px;margin-left:4px}
-.dialogue{position:absolute;z-index:250;bottom:56px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 24px));padding:14px;border:1px solid color-mix(in srgb,var(--purple) 52%,var(--edge));background:var(--panel);border-radius:20px;box-shadow:0 8px 40px var(--shadow)}
+.dialogue{position:absolute;z-index:250;top:clamp(107px,31vh,245px);left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 24px));padding:14px;border:1px solid color-mix(in srgb,var(--purple) 52%,var(--edge));background:var(--panel);border-radius:20px;box-shadow:0 8px 40px var(--shadow)}
 .dialogue::after{content:"";position:absolute;top:100%;left:28px;width:12px;height:10px;background:var(--panel);clip-path:polygon(0 0,100% 0,0 100%)}
 .dialogue p{margin:8px 0 12px;font-size:13px}
 .bubble-head{display:flex;align-items:center;gap:8px}
@@ -166,7 +166,7 @@ details[open]>*+*{margin-top:5px}
     </div>
   </header>
 
-  <section class="viewport" aria-label="Ville interactive">
+  <section class="viewport" id="viewport" aria-label="Ville interactive">
     <div class="viewport-bar">
       <div class="view-switch" role="group" aria-label="Vue de la ville">
         <button id="mapView" type="button" aria-pressed="true">Carte</button>
@@ -319,8 +319,13 @@ const entities=new Map();
 const VISITS=["cafe","parc","promenade","reunion"];
 const markers=by("markers");
 const homeOf=(d,i)=>makePoint(d.x+26+(i%7)*31,d.y+96+Math.floor(i/7)*22);
-function route(from,to,fromLane,toLane){
-  const via=[from,makePoint(from.x,fromLane),makePoint(600,fromLane),makePoint(600,toLane),makePoint(to.x,toLane),to];
+function route(from,to,fromLane,toLane,seed=0){
+  const columns=ROADS_X.slice(1,-1);
+  const cost=x=>Math.abs(from.x-x)+Math.abs(to.x-x);
+  const best=Math.min(...columns.map(cost));
+  const options=columns.filter(x=>cost(x)<=best+35);
+  const spine=options[seed%options.length];
+  const via=fromLane===toLane?[from,makePoint(from.x,fromLane),makePoint(to.x,toLane),to]:[from,makePoint(from.x,fromLane),makePoint(spine,fromLane),makePoint(spine,toLane),makePoint(to.x,toLane),to];
   return via.filter((p,i)=>!i||distance(p,via[i-1])>.1);
 }
 function visitOf(entity,now){
@@ -367,7 +372,7 @@ function updateAgents(now,dt){
     }
     if(!e.targetKey && destination.place===e.agent.pole && distance(e.pos,e.home)<.1){e.targetKey=destination.place;e.place=destination.place;e.lane=e.homeLane;}
     if(e.targetKey!==destination.place){
-      e.path=route({...e.pos},destination.target,e.lane??e.homeLane,destination.lane).slice(1);
+      e.path=route({...e.pos},destination.target,e.lane??e.homeLane,destination.lane,e.seed).slice(1);
       e.targetKey=destination.place;e.lane=destination.lane;
     }
     const next=e.path[0];
@@ -387,6 +392,7 @@ function goToDesk(id){
   player.x=e.home.x;player.y=e.home.y+34;player.angle=-Math.PI/2;
   const scroll=by("mapScroll"), map=by("map");
   scroll.scrollTo({left:player.x/W*map.clientWidth-scroll.clientWidth/2,behavior:OS_REDUCED.matches?"instant":"smooth"});
+  by("viewport").scrollIntoView({block:"start",behavior:OS_REDUCED.matches?"instant":"smooth"});
   openDialogue(id);
   if(!OS_REDUCED.matches)by("viewportFlash").animate([{opacity:.44},{opacity:0}],{duration:420,easing:"ease-out"});
 }
