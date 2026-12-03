@@ -1243,7 +1243,7 @@ async function load(){
 by("refresh").addEventListener("click",load);
 updateTheme();layout();placeLandmarks();renderStats();renderRoster();syncEntities();
 load();
-setInterval(()=>{if(document.visibilityState==="visible")load();},90_000);
+setInterval(()=>{if(document.visibilityState==="visible")load();},15*60_000);
 setInterval(()=>{if(theme.value==="auto")updateTheme();},60_000);
 let lastFrame=performance.now();
 function frame(now){
