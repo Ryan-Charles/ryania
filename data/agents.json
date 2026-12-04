@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-03T10:07:27.372Z",
+ "maj": "2026-12-04T10:07:27.677Z",
  "agents": [
   {
    "id": "colette",
@@ -7,17 +7,17 @@
    "role": "Service client",
    "zone": "acose",
    "statut": "actif",
-   "dernier_run": "2026-12-03T02:54:42.576Z",
-   "runs_7j": 40
+   "dernier_run": "2026-12-04T02:12:42.644Z",
+   "runs_7j": 36
   },
   {
    "id": "roger",
    "nom": "Roger",
    "role": "Recherche commandes",
    "zone": "acose",
-   "statut": "actif",
+   "statut": "veille",
    "dernier_run": "2026-12-03T02:54:50.921Z",
-   "runs_7j": 12
+   "runs_7j": 9
   },
   {
    "id": "sacha",
