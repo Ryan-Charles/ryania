@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-07T10:07:27.912Z",
+ "maj": "2026-12-08T10:07:28.111Z",
  "agents": [
   {
    "id": "colette",
@@ -7,17 +7,17 @@
    "role": "Service client",
    "zone": "acose",
    "statut": "actif",
-   "dernier_run": "2026-12-07T07:52:42.635Z",
-   "runs_7j": 28
+   "dernier_run": "2026-12-08T03:04:42.568Z",
+   "runs_7j": 27
   },
   {
    "id": "roger",
    "nom": "Roger",
    "role": "Recherche commandes",
    "zone": "acose",
-   "statut": "veille",
-   "dernier_run": "2026-12-05T01:39:52.204Z",
-   "runs_7j": 3
+   "statut": "actif",
+   "dernier_run": "2026-12-07T13:19:54.883Z",
+   "runs_7j": 4
   },
   {
    "id": "sacha",
@@ -51,7 +51,7 @@
    "nom": "Théo",
    "role": "Préparation Instagram",
    "zone": "btp",
-   "statut": "actif",
+   "statut": "veille",
    "dernier_run": "2026-12-07T04:00:47.143Z",
    "runs_7j": 1
   },
@@ -60,7 +60,7 @@
    "nom": "Jeanne",
    "role": "Publication Facebook",
    "zone": "immobilier",
-   "statut": "actif",
+   "statut": "veille",
    "dernier_run": "2026-12-06T14:00:25.088Z",
    "runs_7j": 2
   }
