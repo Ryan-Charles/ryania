@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-20T10:07:28.637Z",
+ "maj": "2026-12-21T10:07:27.586Z",
  "agents": [
   {
    "id": "colette",
@@ -7,7 +7,7 @@
    "role": "Service client",
    "zone": "acose",
    "statut": "actif",
-   "dernier_run": "2026-12-20T10:03:42.677Z",
+   "dernier_run": "2026-12-20T22:07:42.612Z",
    "runs_7j": 19
   },
   {
@@ -15,8 +15,8 @@
    "nom": "Roger",
    "role": "Recherche commandes",
    "zone": "acose",
-   "statut": "veille",
-   "dernier_run": "2026-12-19T03:11:54.121Z",
+   "statut": "actif",
+   "dernier_run": "2026-12-20T22:07:52.218Z",
    "runs_7j": 4
   },
   {
@@ -60,8 +60,8 @@
    "nom": "Jeanne",
    "role": "Publication Facebook",
    "zone": "immobilier",
-   "statut": "veille",
-   "dernier_run": "2026-12-16T09:00:35.100Z",
+   "statut": "actif",
+   "dernier_run": "2026-12-20T14:00:25.122Z",
    "runs_7j": 2
   }
  ]
